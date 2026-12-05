@@ -2,806 +2,826 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KOBE | Luxury Restaurant</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #111;
-  color: #f7f1e5;
-}
-
-:root {
-  --gold: #d6ad60;
-  --black: #111;
-  --cream: #f7f1e5;
-}
-
-header {
-  background: #080808;
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #4a3b20;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-.logo {
-  font-size: 30px;
-  color: var(--gold);
-  font-weight: bold;
-  letter-spacing: 5px;
-}
-
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 14px;
-}
-
-nav a:hover {
-  color: var(--gold);
-}
-
-.hero {
-  min-height: 520px;
-  background:
-  linear-gradient(#0009,#000b),
-  url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600");
-  background-position: center;
-  background-size: cover;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 40px 20px;
-}
-
-.hero h1 {
-  font-size: clamp(42px, 8vw, 75px);
-  color: var(--gold);
-  letter-spacing: 8px;
-}
-
-.hero p {
-  margin: 20px 0;
-  font-size: 18px;
-}
-
-.btn {
-  display: inline-block;
-  background: var(--gold);
-  color: #111;
-  padding: 13px 28px;
-  text-decoration: none;
-  border: none;
-  border-radius: 4px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.btn:hover {
-  background: white;
-}
-
-section {
-  padding: 70px 7%;
-}
-
-.section-title {
-  text-align: center;
-  color: var(--gold);
-  font-size: 32px;
-  margin-bottom: 35px;
-}
-
-.about {
-  text-align: center;
-  max-width: 850px;
-  margin: auto;
-  line-height: 1.9;
-}
-
-.menu {
-  background: #191919;
-}
-
-.food-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 25px;
-}
-
-.food-card {
-  background: #242424;
-  border: 1px solid #443821;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.food-card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-
-.food-info {
-  padding: 20px;
-}
-
-.food-info h3 {
-  color: var(--gold);
-  margin-bottom: 10px;
-}
-
-.food-info p {
-  color: #ccc;
-  margin-bottom: 12px;
-  font-size: 14px;
-}
-
-.price {
-  font-weight: bold;
-  margin-bottom: 15px;
-}
-
-.order-btn {
-  background: var(--gold);
-  border: none;
-  padding: 10px 15px;
-  cursor: pointer;
-  font-weight: bold;
-  border-radius: 4px;
-}
-
-.cart {
-  background: #222;
-  padding: 25px;
-  margin-top: 35px;
-  border: 1px solid #66502b;
-  border-radius: 8px;
-}
-
-.cart h3 {
-  color: var(--gold);
-  margin-bottom: 15px;
-}
-
-.cart-item {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 9px 0;
-  border-bottom: 1px solid #444;
-}
-
-.cart-total {
-  font-size: 20px;
-  color: var(--gold);
-  margin: 18px 0;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  text-align: center;
-}
-
-.info-card {
-  background: #222;
-  padding: 30px;
-  border: 1px solid #554326;
-  border-radius: 8px;
-}
-
-.info-card h3 {
-  color: var(--gold);
-  margin-bottom: 12px;
-}
-
-.info-card p {
-  color: #ddd;
-  line-height: 1.7;
-}
-
-footer {
-  background: #080808;
-  text-align: center;
-  padding: 30px;
-  color: #aaa;
-  border-top: 1px solid #493b22;
-}
-
-footer span {
-  color: var(--gold);
-}
-
-@media(max-width:650px) {
-  header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  nav a {
-    margin: 0 6px;
-    font-size: 12px;
-  }
-
-  .hero {
-    min-height: 430px;
-  }
-
-  section {
-    padding: 50px 5%;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <div class="logo">PODS</div>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#menu">Menu</a>
-    <a href="#accounts">Account</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <h1>KOBE</h1>
-  <p>Exceptional Taste. Unforgettable Experience.</p>
-  <a href="#menu" class="btn">EXPLORE OUR MENU</a>
-</div>
-
-<section id="about">
-  <h2 class="section-title">ABOUT PODS</h2>
-  <div class="about">
-    <p>
-      Welcome to pods, where great food meets elegance.
-      We are passionate about serving delicious meals
-      and creating memorable dining experiences.
-      Discover quality, flavour and excellent hospitality
-      every time you visit us.
-    </p>
-  </div>
-</section>
-
-<section class="menu" id="menu">
-  <h2 class="section-title">OUR MENU</h2>
-
-  <div class="food-grid" id="food-grid">
-  <p>Loading our menu...</p>
-  </div>
-
-  <div class="cart">
-    <h3>Your Order</h3>
-    <div id="cartItems">Your order is empty.</div>
-    <div class="cart-total" id="total">Total: KSh 0</div>
-    <button class="btn" onclick="checkout()">
-      ORDER VIA WHATSAPP
-    </button>
-    <button class="order-btn" onclick="clearCart()">
-      Clear Order
-    </button>
-  </div>
-</section>
-
-
-<section id="accounts">
-  <h2 class="section-title">CUSTOMER ACCOUNT</h2>
-
-  <div class="info-grid">
-
-    <div class="info-card">
-      <h3>Create Account</h3>
-      <p>Register to enjoy a convenient KOBE experience.</p>
-
-      <form id="registerForm">
-        <input
-          type="email"
-          id="registerEmail"
-          placeholder="Your email address"
-          required
-        >
-
-        <input
-          type="password"
-          id="registerPassword"
-          placeholder="Create password (at least 8 characters)"
-          minlength="8"
-          required
-        >
-
-        <button type="submit" class="order-btn">
-          REGISTER
-        </button>
-      </form>
-    </div>
-
-    <div class="info-card">
-      <h3>Customer Login</h3>
-      <p>Welcome back to KOBE.</p>
-
-      <form id="loginForm">
-        <input
-          type="email"
-          id="loginEmail"
-          placeholder="Your email address"
-          required
-        >
-
-        <input
-          type="password"
-          id="loginPassword"
-          placeholder="Your password"
-          required
-        >
-
-        <button type="submit" class="order-btn">
-          LOGIN
-        </button>
-      </form>
-
-      <button id="logoutButton" class="order-btn" type="button" hidden>
-        LOGOUT
-      </button>
-    </div>
-
-    <div class="info-card">
-      <h3>Online Payments</h3>
-      <p>Secure payment integration is our next stage.</p>
-      <p>Coming soon.</p>
-    </div>
-
-  </div>
-
-  <p id="authMessage" aria-live="polite"></p>
-</section>
-
-<section id="contact">
-  <h2 class="section-title">CONTACT PODS</h2>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <h3>Phone</h3>
-      <p>+254 0185933453</p>
-    </div>
-
-    <div class="info-card">
-      <h3>Email</h3>
-      <p>mzeevegas@gmail.com</p>
-    </div>
-
-    <div class="info-card">
-      <h3>Location</h3>
-      <p>kisii-KENYA</p>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 <span>PODS</span> Restaurant. All Rights Reserved.</p>
-  <p>Exceptional Taste. Unforgettable Experience.</p>
-</footer>
-
-<script>
-let cart = [];
-
-function addItem(name, price) {
-  cart.push({name, price});
-  updateCart();
-}
-
-function updateCart() {
-  let container = document.getElementById("cartItems");
-  let total = 0;
-
-  container.innerHTML = "";
-
-  if (cart.length === 0) {
-    container.innerText = "Your order is empty.";
-  }
-
-  cart.forEach((item, index) => {
-    total += item.price;
-
-    let line = document.createElement("div");
-    line.className = "cart-item";
-
-    let name = document.createElement("span");
-    name.textContent = item.name + " - KSh " + item.price;
-
-    let remove = document.createElement("button");
-    remove.textContent = "Remove";
-    remove.className = "order-btn";
-    remove.onclick = function() {
-      cart.splice(index, 1);
-      updateCart();
-    };
-
-    line.append(name, remove);
-    container.appendChild(line);
-  });
-
-  document.getElementById("total").innerText =
-    "Total: KSh " + total.toLocaleString("en-KE");
-}
-
-function clearCart() {
-  cart = [];
-  updateCart();
-}
-
-function checkout() {
-  if (cart.length === 0) {
-    alert("Please add food to your order first.");
-    return;
-  }
-
-  let message = "Hello PODS! I would like to order:\n\n";
-  let total = 0;
-
-  cart.forEach(item => {
-    message += item.name + " - KSh " + item.price + "\n";
-    total += item.price;
-  });
-
-  message += "\nTotal: KSh " + total;
-
-  // Replace with your actual WhatsApp number.
-  let phone = "2540185933453";
-
-  window.open(
-    "https://wa.me/" + phone +
-    "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
-}
-
-updateCart();
-</script>
-
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>KOBE | Your Trusted Business Partner</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f5f6fa;
-    color: #222;
-    line-height: 1.6;
-}
-
-header {
-    background: #101c35;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
-
-header h1 {
-    font-size: 32px;
-    letter-spacing: 3px;
-}
-
-nav {
-    background: #172b4d;
-    padding: 13px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 10px;
-    font-size: 14px;
-}
-
-.hero {
-    background: linear-gradient(135deg, #101c35, #286090);
-    color: white;
-    text-align: center;
-    padding: 85px 20px;
-}
-
-.hero h2 {
-    font-size: 36px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    margin-bottom: 25px;
-}
-
-.btn {
-    display: inline-block;
-    background: #f4b942;
-    color: #101c35;
-    padding: 12px 25px;
-    border-radius: 6px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-section {
-    padding: 50px 20px;
-    text-align: center;
-}
-
-section h2 {
-    color: #101c35;
-    margin-bottom: 20px;
-}
-
-.services {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-}
-
-.service {
-    background: white;
-    padding: 25px;
-    width: 280px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #00000012;
-}
-
-.service h3 {
-    color: #286090;
-    margin-bottom: 10px;
-}
-
-.contact {
-    background: #e8edf5;
-}
-
-footer {
-    background: #101c35;
-    color: white;
-    padding: 20px;
-    text-align: center;
-}
-
-@media(max-width: 500px) {
-    .hero h2 {
-        font-size: 28px;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KOBE Restaurant - Delicious food, quality service and a great dining experience.">
+  <title>KOBE Restaurant | Quality Dining</title>
+
+  <style>
+    :root {
+      --gold: #d4af37;
+      --black: #090909;
+      --dark: #151515;
+      --light: #f5f5f5;
+      --muted: #bdbdbd;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--black);
+      color: white;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      background: #050505;
+      border-bottom: 1px solid var(--gold);
+      padding: 16px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      color: var(--gold);
+      font-size: 27px;
+      font-weight: bold;
+      letter-spacing: 3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 17px;
+      flex-wrap: wrap;
     }
 
     nav a {
-        display: inline-block;
-        margin: 5px;
+      font-size: 14px;
+      color: white;
     }
-}
-</style>
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .hero {
+      min-height: 500px;
+      padding: 90px 7%;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.4)),
+        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+    }
+
+    .hero-content {
+      max-width: 650px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 7vw, 65px);
+      color: var(--gold);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      color: #eee;
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #080808;
+      border: none;
+      padding: 12px 22px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+
+    .btn:hover {
+      background: #f0d36b;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-title {
+      color: var(--gold);
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 30px;
+    }
+
+    .about-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .food-grid,
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .food-card,
+    .info-card,
+    .cart-box {
+      background: var(--dark);
+      border: 1px solid #333;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .food-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+      background: #222;
+    }
+
+    .food-info {
+      padding: 18px;
+    }
+
+    .food-info h3,
+    .info-card h3 {
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .food-info p,
+    .info-card p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: var(--gold);
+      font-size: 19px;
+      font-weight: bold;
+      margin: 12px 0;
+    }
+
+    .order-btn {
+      width: 100%;
+      background: var(--gold);
+      color: #080808;
+      border: none;
+      border-radius: 4px;
+      padding: 11px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .order-btn:hover {
+      background: #f0d36b;
+    }
+
+    .cart-box {
+      padding: 22px;
+      margin-top: 35px;
+    }
+
+    .cart-box h3 {
+      color: var(--gold);
+      margin-bottom: 15px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #333;
+      padding: 12px 0;
+    }
+
+    .remove-btn {
+      background: #8c2525;
+      color: white;
+      border: none;
+      padding: 7px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      color: var(--gold);
+      font-size: 21px;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #555;
+      border-radius: 4px;
+      background: #090909;
+      color: white;
+      font-size: 15px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 1px solid var(--gold);
+    }
+
+    .info-card {
+      padding: 22px;
+    }
+
+    .info-card form {
+      margin-top: 12px;
+    }
+
+    .message {
+      color: var(--gold);
+      margin-top: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #050505;
+      border-top: 1px solid var(--gold);
+      color: var(--muted);
+    }
+
+    footer span {
+      color: var(--gold);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 12px;
+      }
+
+      nav a {
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 420px;
+      }
+
+      section {
+        padding: 48px 5%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-    <h1>pods</h1>
-    <p>Your Trusted Business Partner</p>
-</header>
+  <!-- HEADER -->
+  <header>
+    <div class="logo">KOBE</div>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
-</nav>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#accounts">Account</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<div class="hero" id="home">
-    <h2>Welcome to pods</h2>
-    <p>Quality, Trust and Excellence in Everything We Do.</p>
-    <a href="#contact" class="btn">Contact Us</a>
-</div>
+  <!-- HOME -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>WELCOME TO KOBE</h1>
+      <p>
+        Experience delicious meals, quality service
+        and unforgettable dining.
+      </p>
+      <a href="#menu" class="btn">EXPLORE OUR MENU</a>
+    </div>
+  </section>
 
-<section id="about">
-    <h2>About pods</h2>
-    <p>
-        Welcome to pods. We are committed to providing
-        quality products and reliable services to our
-        customers. Our goal is to build lasting relationships
-        through trust, quality and excellent customer service.
+  <!-- ABOUT -->
+  <section id="about">
+    <h2 class="section-title">ABOUT KOBE</h2>
+
+    <div class="about-content">
+      <p>
+        Welcome to KOBE Restaurant, where great food meets
+        excellent service. We are committed to giving our
+        customers a memorable dining experience through
+        delicious meals and quality hospitality.
+      </p>
+      <p>
+        Visit us in Kisii and enjoy a taste worth coming back for.
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu">
+    <h2 class="section-title">OUR MENU</h2>
+
+    <p class="muted" style="text-align:center; margin-bottom:25px;">
+      Explore our available meals and add your favourites to your order.
     </p>
-</section>
 
-<section id="services">
-    <h2>Our Services</h2>
+    <div class="food-grid" id="food-grid">
+      <p class="muted">Loading our menu...</p>
+    </div>
 
-    <div class="services">
+    <!-- SHOPPING CART -->
+    <div class="cart-box" id="cart">
+      <h3>Your Order</h3>
 
-        <div class="service">
-            <h3>Quality Products</h3>
-            <p>We aim to provide quality products that meet your needs.</p>
-        </div>
+      <div id="cart-items">
+        <p class="muted">Your cart is empty.</p>
+      </div>
 
-        <div class="service">
-            <h3>Reliable Services</h3>
-            <p>We focus on dependable service and customer satisfaction.</p>
-        </div>
+      <div class="cart-total" id="cart-total">
+        Total: KSh 0
+      </div>
 
-        <div class="service">
-            <h3>Customer Support</h3>
-            <p>We are here to help answer your questions and enquiries.</p>
-        </div>
+      <button class="order-btn" type="button" onclick="checkout()">
+        CHECKOUT ON WHATSAPP
+      </button>
+    </div>
+  </section>
+
+  <!-- CUSTOMER ACCOUNTS -->
+  <section id="accounts">
+    <h2 class="section-title">CUSTOMER ACCOUNT</h2>
+
+    <div class="info-grid">
+
+      <div class="info-card">
+        <h3>Create Account</h3>
+        <p>Register for a KOBE customer account.</p>
+
+        <form id="registerForm">
+          <input
+            type="email"
+            id="registerEmail"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          >
+
+          <input
+            type="password"
+            id="registerPassword"
+            placeholder="Create password (at least 8 characters)"
+            minlength="8"
+            autocomplete="new-password"
+            required
+          >
+
+          <button class="order-btn" type="submit">
+            REGISTER
+          </button>
+        </form>
+      </div>
+
+      <div class="info-card">
+        <h3>Customer Login</h3>
+        <p>Log in to your KOBE account.</p>
+
+        <form id="loginForm">
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="Your email address"
+            autocomplete="email"
+            required
+          >
+
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Your password"
+            autocomplete="current-password"
+            required
+          >
+
+          <button class="order-btn" type="submit">
+            LOGIN
+          </button>
+        </form>
+
+        <button
+          class="order-btn"
+          id="logoutButton"
+          type="button"
+          hidden
+          style="margin-top:12px;"
+        >
+          LOGOUT
+        </button>
+
+        <p id="authMessage" class="message" aria-live="polite"></p>
+      </div>
+
+      <div class="info-card">
+        <h3>Online Payments</h3>
+        <p>
+          Online payment integration is not yet active.
+          For now, submit your order through WhatsApp.
+        </p>
+      </div>
 
     </div>
-</section>
+  </section>
 
-<section class="contact" id="contact">
-    <h2>Contact pods</h2>
-    <p>Have a question or want to work with us?</p>
-    <p>Email: mzeevegas@gmail.com</p>
-    <br>
-    <a class="btn"
-       href="https://wa.me/2540185933453">
-       Chat With Us on WhatsApp
-    </a>
-</section>
+  <!-- CONTACT -->
+  <section id="contact">
+    <h2 class="section-title">CONTACT US</h2>
 
-<footer>
-    <p>&copy; 2026 pods. All Rights Reserved.</p>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Our Location</h3>
+        <p>Kisii, Kenya</p>
+      </div>
 
-<script>
-const SUPABASE_URL = "https://ibzluxvhguywkueantov.supabase.co";
-const SUPABASE_KEY = "sb_publishable_cRpVMbPKhi1Ex7cKWUP3FA_15H5P0d2";
+      <div class="info-card">
+        <h3>Customer Service</h3>
+        <p>Contact us through WhatsApp to make an enquiry or order.</p>
+      </div>
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-// CUSTOMER REGISTRATION
-document.getElementById("registerForm")
-  .addEventListener("submit", async function(event) {
-    event.preventDefault();
+      <div class="info-card">
+        <h3>Opening Hours</h3>
+        <p>Please contact us to confirm our current opening hours.</p>
+      </div>
+    </div>
+  </section>
 
-    const email = document.getElementById("registerEmail").value;
-    const password = document.getElementById("registerPassword").value;
-    const message = document.getElementById("authMessage");
+  <!-- FOOTER -->
+  <footer>
+    <p>
+      &copy; <span id="year"></span>
+      <span>KOBE Restaurant</span>. All rights reserved.
+    </p>
+  </footer>
 
-    message.textContent = "Creating your account...";
 
-    const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password
-    });
+  <!-- CART JAVASCRIPT -->
+  <script>
+    let cart = [];
 
-    if (error) {
-      message.textContent = error.message;
-      return;
+    function addItem(name, price) {
+      const existingItem = cart.find(item => item.name === name);
+
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({
+          name: name,
+          price: price,
+          quantity: 1
+        });
+      }
+
+      updateCart();
+
+      document.getElementById("cart").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+      });
     }
 
-    message.textContent = data.session
-      ? "Registration successful! You are logged in."
-      : "Registration successful! Check your email to confirm your account.";
-  });
-
-// CUSTOMER LOGIN
-document.getElementById("loginForm")
-  .addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const email = document.getElementById("loginEmail").value;
-    const password = document.getElementById("loginPassword").value;
-    const message = document.getElementById("authMessage");
-
-    message.textContent = "Logging in...";
-
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
-
-    if (error) {
-      message.textContent = error.message;
-      return;
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
     }
 
-    message.textContent = "Welcome back! You are logged in.";
-    document.getElementById("logoutButton").hidden = false;
-  });
+    function updateCart() {
+      const cartItems = document.getElementById("cart-items");
+      const cartTotal = document.getElementById("cart-total");
 
-// CUSTOMER LOGOUT
-document.getElementById("logoutButton")
-  .addEventListener("click", async function() {
-    const { error } = await supabaseClient.auth.signOut();
+      cartItems.replaceChildren();
 
-    document.getElementById("authMessage").textContent =
-      error ? error.message : "You have logged out.";
+      let total = 0;
 
-    document.getElementById("logoutButton").hidden = true;
-  });
+      if (cart.length === 0) {
+        const emptyMessage = document.createElement("p");
+        emptyMessage.className = "muted";
+        emptyMessage.textContent = "Your cart is empty.";
+        cartItems.appendChild(emptyMessage);
+      }
+
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const details = document.createElement("span");
+        details.textContent =
+          item.name + " x " + item.quantity +
+          " — KSh " + itemTotal.toLocaleString("en-KE");
+
+        const removeButton = document.createElement("button");
+        removeButton.className = "remove-btn";
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.addEventListener("click", () => {
+          removeItem(index);
+        });
+
+        row.append(details, removeButton);
+        cartItems.appendChild(row);
+      });
+
+      cartTotal.textContent =
+        "Total: KSh " + total.toLocaleString("en-KE");
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Please add a meal to your cart first.");
+        return;
+      }
+
+      const customerNumber = "2547XXXXXXXX";
+
+      if (customerNumber.includes("X")) {
+        alert(
+          "Please replace the WhatsApp number in the website code with your restaurant's correct number."
+        );
+        return;
+      }
+
+      let message = "Hello KOBE Restaurant! I would like to place an order:\n\n";
+
+      cart.forEach(item => {
+        message +=
+          item.name + " x " + item.quantity +
+          " = KSh " +
+          (item.price * item.quantity).toLocaleString("en-KE") +
+          "\n";
+      });
+
+      const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+      );
+
+      message += "\nTotal: KSh " + total.toLocaleString("en-KE");
+
+      const whatsappURL =
+        "https://wa.me/" + customerNumber +
+        "?text=" + encodeURIComponent(message);
+
+      window.open(whatsappURL, "_blank");
+    }
+
+    updateCart();
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
 
 
-async function loadKobeMenu() {
-  const foodGrid = document.getElementById("food-grid");
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  const { data, error } = await supabaseClient
-    .from("products")
-    .select("id, name, description, price, image_url")
-    .eq("available", true);
 
-  if (error) {
-    foodGrid.textContent = "Unable to load menu.";
-    console.error(error);
-    return;
-  }
+  <!-- SUPABASE AND CUSTOMER ACCOUNT JAVASCRIPT -->
+  <script>
+    const SUPABASE_URL =
+      "https://ibzluxvhguywkueantov.supabase.co";
 
-  foodGrid.replaceChildren();
+    const SUPABASE_KEY =
+      "sb_publishable_cRpVMbPKhi1Ex7cKWUP3FA_15H5P0d2";
 
-  data.forEach(product => {
-    const card = document.createElement("div");
-    card.className = "food-card";
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
 
-    const img = document.createElement("img");
-    img.src = product.image_url || "https://placehold.co/700x450?text=KOBE+Food";
-    img.alt = product.name;
+    const authMessage = document.getElementById("authMessage");
+    const logoutButton = document.getElementById("logoutButton");
 
-    const info = document.createElement("div");
-    info.className = "food-info";
+    // REGISTER CUSTOMER
+    document
+      .getElementById("registerForm")
+      .addEventListener("submit", async function(event) {
+        event.preventDefault();
 
-    const name = document.createElement("h3");
-    name.textContent = product.name;
+        const email =
+          document.getElementById("registerEmail").value.trim();
 
-    const description = document.createElement("p");
-    description.textContent = product.description || "";
+        const password =
+          document.getElementById("registerPassword").value;
 
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent = "KSh " + Number(product.price).toLocaleString("en-KE");
+        authMessage.textContent = "Creating your account...";
 
-    const button = document.createElement("button");
-    button.className = "order-btn";
-    button.textContent = "Add to Order";
-    button.addEventListener("click", () => {
-      addItem(product.name, Number(product.price));
+        const { data, error } =
+          await supabaseClient.auth.signUp({
+            email: email,
+            password: password
+          });
+
+        if (error) {
+          authMessage.textContent = error.message;
+          return;
+        }
+
+        if (data.session) {
+          authMessage.textContent =
+            "Registration successful! You are logged in.";
+
+          logoutButton.hidden = false;
+        } else {
+          authMessage.textContent =
+            "Registration successful! Please check your email to confirm your account before logging in.";
+        }
+
+        this.reset();
+      });
+
+
+    // CUSTOMER LOGIN
+    document
+      .getElementById("loginForm")
+      .addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email =
+          document.getElementById("loginEmail").value.trim();
+
+        const password =
+          document.getElementById("loginPassword").value;
+
+        authMessage.textContent = "Logging in...";
+
+        const { data, error } =
+          await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+          });
+
+        if (error) {
+          authMessage.textContent = error.message;
+          return;
+        }
+
+        authMessage.textContent =
+          "Welcome back! You are logged in.";
+
+        logoutButton.hidden = false;
+
+        this.reset();
+      });
+
+
+    // CUSTOMER LOGOUT
+    logoutButton.addEventListener("click", async function() {
+      authMessage.textContent = "Logging out...";
+
+      const { error } =
+        await supabaseClient.auth.signOut();
+
+      if (error) {
+        authMessage.textContent = error.message;
+        return;
+      }
+
+      authMessage.textContent = "You have logged out.";
+      logoutButton.hidden = true;
     });
 
-    info.append(name, description, price, button);
-    card.append(img, info);
-    foodGrid.appendChild(card);
-  });
-}
 
-loadKobeMenu();
-</script>
+    // CHECK WHETHER CUSTOMER IS ALREADY LOGGED IN
+    async function checkCustomerSession() {
+      const { data, error } =
+        await supabaseClient.auth.getSession();
+
+      if (error) {
+        authMessage.textContent = error.message;
+        return;
+      }
+
+      logoutButton.hidden = !data.session;
+    }
+
+    checkCustomerSession();
+
+
+    // LOAD PRODUCTS FROM SUPABASE
+    async function loadKobeMenu() {
+      const foodGrid = document.getElementById("food-grid");
+
+      foodGrid.textContent = "Loading our menu...";
+
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("id, name, description, price, image_url")
+        .eq("available", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        foodGrid.textContent =
+          "Unable to load our menu. Please try again later.";
+
+        console.error("Menu loading error:", error);
+        return;
+      }
+
+      foodGrid.replaceChildren();
+
+      if (!data || data.length === 0) {
+        foodGrid.textContent =
+          "Our menu is being updated. Please check again soon.";
+        return;
+      }
+
+      data.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "food-card";
+
+        const image = document.createElement("img");
+
+        image.src =
+          product.image_url ||
+          "https://placehold.co/700x450?text=KOBE+Food";
+
+        image.alt = product.name || "KOBE meal";
+        image.loading = "lazy";
+
+        image.onerror = function() {
+          this.src = "https://placehold.co/700x450?text=KOBE+Food";
+        };
+
+        const info = document.createElement("div");
+        info.className = "food-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent = product.description || "";
+
+        const price = document.createElement("div");
+        price.className = "price";
+
+        price.textContent =
+          "KSh " + Number(product.price).toLocaleString("en-KE");
+
+        const button = document.createElement("button");
+        button.className = "order-btn";
+        button.type = "button";
+        button.textContent = "ADD TO ORDER";
+
+        button.addEventListener("click", function() {
+          addItem(product.name, Number(product.price));
+        });
+
+        info.append(
+          name,
+          description,
+          price,
+          button
+        );
+
+        card.append(image, info);
+
+        foodGrid.appendChild(card);
+      });
+    }
+
+    // START LOADING THE MENU
+    loadKobeMenu();
+
+  </script>
+
 </body>
 </html>
