@@ -685,6 +685,31 @@ footer {
 <footer>
     <p>&copy; 2026 pods. All Rights Reserved.</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://ibzluxvhguywkueantov.supabase.co";
+const SUPABASE_KEY = "sb_publishable_cRpVMbPKhi1Ex7cKWUP3FA_15H5P0d2";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function testKobeConnection() {
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id")
+    .limit(1);
+
+  if (error) {
+    alert("Connection error: " + error.message);
+  } else {
+    alert("KOBE successfully connected to Supabase!");
+  }
+}
+
+testKobeConnection();
+</script>
 </body>
 </html>
