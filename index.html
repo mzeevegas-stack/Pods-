@@ -289,60 +289,8 @@ footer span {
 <section class="menu" id="menu">
   <h2 class="section-title">OUR MENU</h2>
 
-  <div class="food-grid">
-
-    <div class="food-card">
-      <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=700"
-      alt="Grilled meat">
-      <div class="food-info">
-        <h3>Grilled Special</h3>
-        <p>Deliciously prepared grilled meal.</p>
-        <div class="price">KSh 1,200</div>
-        <button class="order-btn"
-        onclick="addItem('Grilled Special',1200)">
-        Add to Order</button>
-      </div>
-    </div>
-
-    <div class="food-card">
-      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700"
-      alt="Pizza">
-      <div class="food-info">
-        <h3>Special Pizza</h3>
-        <p>Freshly prepared pizza with rich toppings.</p>
-        <div class="price">KSh 950</div>
-        <button class="order-btn"
-        onclick="addItem('Special Pizza',950)">
-        Add to Order</button>
-      </div>
-    </div>
-
-    <div class="food-card">
-      <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700"
-      alt="Barbecue">
-      <div class="food-info">
-        <h3>BBQ Platter</h3>
-        <p>A tasty barbecue experience.</p>
-        <div class="price">KSh 1,500</div>
-        <button class="order-btn"
-        onclick="addItem('BBQ Platter',1500)">
-        Add to Order</button>
-      </div>
-    </div>
-
-    <div class="food-card">
-      <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700"
-      alt="Fresh salad">
-      <div class="food-info">
-        <h3>Fresh Salad</h3>
-        <p>Fresh ingredients and delicious flavour.</p>
-        <div class="price">KSh 550</div>
-        <button class="order-btn"
-        onclick="addItem('Fresh Salad',550)">
-        Add to Order</button>
-      </div>
-    </div>
-
+  <div class="food-grid" id="food-grid">
+  <p>Loading our menu...</p>
   </div>
 
   <div class="cart">
@@ -696,20 +644,58 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-async function testKobeConnection() {
+
+async function loadKobeMenu() {
+  const foodGrid = document.getElementById("food-grid");
+
   const { data, error } = await supabaseClient
     .from("products")
-    .select("id")
-    .limit(1);
+    .select("id, name, description, price, image_url")
+    .eq("available", true);
 
   if (error) {
-    alert("Connection error: " + error.message);
-  } else {
-    alert("KOBE successfully connected to Supabase!");
+    foodGrid.textContent = "Unable to load menu.";
+    console.error(error);
+    return;
   }
+
+  foodGrid.replaceChildren();
+
+  data.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "food-card";
+
+    const img = document.createElement("img");
+    img.src = product.image_url || "https://placehold.co/700x450?text=KOBE+Food";
+    img.alt = product.name;
+
+    const info = document.createElement("div");
+    info.className = "food-info";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const description = document.createElement("p");
+    description.textContent = product.description || "";
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = "KSh " + Number(product.price).toLocaleString("en-KE");
+
+    const button = document.createElement("button");
+    button.className = "order-btn";
+    button.textContent = "Add to Order";
+    button.addEventListener("click", () => {
+      addItem(product.name, Number(product.price));
+    });
+
+    info.append(name, description, price, button);
+    card.append(img, info);
+    foodGrid.appendChild(card);
+  });
 }
 
-testKobeConnection();
+loadKobeMenu();
 </script>
 </body>
 </html>
