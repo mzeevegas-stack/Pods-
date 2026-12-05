@@ -4,16 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KOBE Restaurant - Delicious food, quality service and a great dining experience.">
-  <title>KOBE Restaurant | Quality Dining</title>
+  <title>PODS Restaurant | Quality Dining</title>
 
   <style>
     :root {
       --gold: #d4af37;
       --black: #090909;
-      --dark: #151515;
-      --light: #f5f5f5;
-      --muted: #bdbdbd;
+      --dark: #171717;
+      --muted: #c0c0c0;
     }
 
     * {
@@ -23,6 +21,10 @@
       scroll-behavior: smooth;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     body {
       background: var(--black);
       color: white;
@@ -30,18 +32,13 @@
       line-height: 1.6;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
     header {
       background: #050505;
       border-bottom: 1px solid var(--gold);
-      padding: 16px 6%;
+      padding: 16px 5%;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 15px;
       position: sticky;
@@ -51,20 +48,21 @@
 
     .logo {
       color: var(--gold);
-      font-size: 27px;
+      font-size: 28px;
       font-weight: bold;
-      letter-spacing: 3px;
+      letter-spacing: 4px;
     }
 
     nav {
       display: flex;
-      gap: 17px;
       flex-wrap: wrap;
+      gap: 16px;
     }
 
     nav a {
-      font-size: 14px;
       color: white;
+      text-decoration: none;
+      font-size: 14px;
     }
 
     nav a:hover {
@@ -72,8 +70,8 @@
     }
 
     .hero {
-      min-height: 500px;
-      padding: 90px 7%;
+      min-height: 480px;
+      padding: 85px 7%;
       display: flex;
       align-items: center;
       background:
@@ -87,43 +85,43 @@
     }
 
     .hero h1 {
-      font-size: clamp(38px, 7vw, 65px);
       color: var(--gold);
+      font-size: clamp(40px, 7vw, 65px);
       line-height: 1.1;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .hero p {
-      color: #eee;
       font-size: 18px;
-      margin-bottom: 25px;
+      margin-bottom: 20px;
+      color: #eee;
     }
 
     .btn {
       display: inline-block;
       background: var(--gold);
-      color: #080808;
+      color: black;
       border: none;
+      border-radius: 4px;
       padding: 12px 22px;
       font-weight: bold;
       cursor: pointer;
-      border-radius: 4px;
-      margin-top: 10px;
     }
 
-    .btn:hover {
+    .btn:hover,
+    .order-btn:hover {
       background: #f0d36b;
     }
 
     section {
-      padding: 65px 7%;
+      padding: 60px 7%;
     }
 
     .section-title {
       color: var(--gold);
       text-align: center;
       font-size: 30px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
     }
 
     .about-content {
@@ -162,9 +160,10 @@
     }
 
     .food-info h3,
-    .info-card h3 {
+    .info-card h3,
+    .cart-box h3 {
       color: var(--gold);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     .food-info p,
@@ -183,26 +182,17 @@
     .order-btn {
       width: 100%;
       background: var(--gold);
-      color: #080808;
+      color: black;
       border: none;
       border-radius: 4px;
-      padding: 11px;
+      padding: 12px;
       font-weight: bold;
       cursor: pointer;
-    }
-
-    .order-btn:hover {
-      background: #f0d36b;
     }
 
     .cart-box {
       padding: 22px;
       margin-top: 35px;
-    }
-
-    .cart-box h3 {
-      color: var(--gold);
-      margin-bottom: 15px;
     }
 
     .cart-item {
@@ -215,11 +205,11 @@
     }
 
     .remove-btn {
-      background: #8c2525;
+      background: #922;
       color: white;
       border: none;
-      padding: 7px 10px;
       border-radius: 4px;
+      padding: 7px 10px;
       cursor: pointer;
     }
 
@@ -230,11 +220,15 @@
       margin: 18px 0;
     }
 
-    input,
-    textarea {
+    .info-card {
+      padding: 22px;
+    }
+
+    input {
+      display: block;
       width: 100%;
-      padding: 12px;
-      margin: 8px 0;
+      padding: 13px;
+      margin: 10px 0;
       border: 1px solid #555;
       border-radius: 4px;
       background: #090909;
@@ -242,17 +236,8 @@
       font-size: 15px;
     }
 
-    input:focus,
-    textarea:focus {
+    input:focus {
       outline: 1px solid var(--gold);
-    }
-
-    .info-card {
-      padding: 22px;
-    }
-
-    .info-card form {
-      margin-top: 12px;
     }
 
     .message {
@@ -263,6 +248,12 @@
 
     .muted {
       color: var(--muted);
+    }
+
+    .account-note {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 10px;
     }
 
     footer {
@@ -287,16 +278,12 @@
         gap: 12px;
       }
 
-      nav a {
-        font-size: 13px;
-      }
-
       .hero {
-        min-height: 420px;
+        min-height: 400px;
       }
 
       section {
-        padding: 48px 5%;
+        padding: 45px 5%;
       }
     }
   </style>
@@ -306,12 +293,11 @@
 
   <!-- HEADER -->
   <header>
-    <div class="logo">KOBE</div>
+    <div class="logo">PODS</div>
 
     <nav>
       <a href="#home">Home</a>
       <a href="#about">About</a>
-      <a href="#menu">Menu</a>
       <a href="#accounts">Account</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -320,45 +306,50 @@
   <!-- HOME -->
   <section class="hero" id="home">
     <div class="hero-content">
-      <h1>WELCOME TO KOBE</h1>
+      <h1>WELCOME TO PODS</h1>
+
       <p>
-        Experience delicious meals, quality service
-        and unforgettable dining.
+        Delicious meals, quality service and
+        an unforgettable dining experience.
       </p>
-      <a href="#menu" class="btn">EXPLORE OUR MENU</a>
+
+      <button class="btn" type="button" onclick="exploreMenu()">
+        EXPLORE OUR MENU
+      </button>
     </div>
   </section>
 
   <!-- ABOUT -->
   <section id="about">
-    <h2 class="section-title">ABOUT KOBE</h2>
+    <h2 class="section-title">ABOUT PODS</h2>
 
     <div class="about-content">
       <p>
-        Welcome to KOBE Restaurant, where great food meets
-        excellent service. We are committed to giving our
-        customers a memorable dining experience through
-        delicious meals and quality hospitality.
+        Welcome to PODS Restaurant, where great food
+        meets excellent service.
       </p>
+
       <p>
-        Visit us in Kisii and enjoy a taste worth coming back for.
+        We are committed to serving delicious meals
+        and providing a memorable dining experience.
       </p>
+
+      <p>Visit us in Kisii, Kenya.</p>
     </div>
   </section>
 
-  <!-- MENU -->
+  <!-- MENU: HIDDEN UNTIL LOGIN -->
   <section id="menu" hidden>
     <h2 class="section-title">OUR MENU</h2>
 
     <p class="muted" style="text-align:center; margin-bottom:25px;">
-      Explore our available meals and add your favourites to your order.
+      Choose your favourite meals and add them to your order.
     </p>
 
     <div class="food-grid" id="food-grid">
-      <p class="muted">Loading our menu...</p>
+      <p>Loading our menu...</p>
     </div>
 
-    <!-- SHOPPING CART -->
     <div class="cart-box" id="cart">
       <h3>Your Order</h3>
 
@@ -376,21 +367,40 @@
     </div>
   </section>
 
-  <!-- CUSTOMER ACCOUNTS -->
+  <!-- CUSTOMER ACCOUNT -->
   <section id="accounts">
     <h2 class="section-title">CUSTOMER ACCOUNT</h2>
 
     <div class="info-grid">
 
+      <!-- REGISTRATION -->
       <div class="info-card">
-        <h3>Create Account</h3>
-        <p>Register for a KOBE customer account.</p>
+        <h3>Create Your Account</h3>
+
+        <p>Enter your details to register with PODS.</p>
 
         <form id="registerForm">
+
+          <input
+            type="text"
+            id="registerName"
+            placeholder="Full name"
+            autocomplete="name"
+            required
+          >
+
+          <input
+            type="tel"
+            id="registerPhone"
+            placeholder="Phone number e.g. 0712345678"
+            autocomplete="tel"
+            required
+          >
+
           <input
             type="email"
             id="registerEmail"
-            placeholder="Your email address"
+            placeholder="Gmail or email address"
             autocomplete="email"
             required
           >
@@ -407,19 +417,23 @@
           <button class="order-btn" type="submit">
             REGISTER
           </button>
+
         </form>
       </div>
 
+      <!-- LOGIN -->
       <div class="info-card">
         <h3>Customer Login</h3>
-        <p>Log in to your KOBE account.</p>
+
+        <p>Log in using your email address or verified phone number.</p>
 
         <form id="loginForm">
+
           <input
-            type="email"
-            id="loginEmail"
-            placeholder="Your email address"
-            autocomplete="email"
+            type="text"
+            id="loginIdentifier"
+            placeholder="Gmail or verified phone number"
+            autocomplete="username"
             required
           >
 
@@ -434,7 +448,39 @@
           <button class="order-btn" type="submit">
             LOGIN
           </button>
+
         </form>
+
+        <button
+          class="order-btn"
+          id="verifyPhoneButton"
+          type="button"
+          hidden
+          style="margin-top:12px;"
+        >
+          VERIFY MY PHONE NUMBER
+        </button>
+
+        <div id="otpArea" hidden>
+          <p class="account-note">
+            Enter the verification code sent to your phone.
+          </p>
+
+          <input
+            type="text"
+            id="phoneOtp"
+            placeholder="Enter SMS verification code"
+            inputmode="numeric"
+          >
+
+          <button
+            class="order-btn"
+            id="confirmPhoneButton"
+            type="button"
+          >
+            CONFIRM PHONE NUMBER
+          </button>
+        </div>
 
         <button
           class="order-btn"
@@ -447,27 +493,31 @@
         </button>
 
         <p id="authMessage" class="message" aria-live="polite"></p>
+
+        <p id="loginStatus" class="account-note">
+          Please register or log in to view our menu.
+        </p>
       </div>
 
+      <!-- PAYMENTS -->
       <div class="info-card">
         <h3>Online Payments</h3>
+
         <p>
-          Online payment integration is not yet active.
-          For now, submit your order through WhatsApp.
+          Online payment integration is coming soon.
+          For now, orders are submitted through WhatsApp.
         </p>
       </div>
 
     </div>
-    <p id="loginStatus" class="message" aria-live="polite">
-  Please register or log in to view our menu.
-    </p>
   </section>
 
   <!-- CONTACT -->
   <section id="contact">
-    <h2 class="section-title">CONTACT US</h2>
+    <h2 class="section-title">CONTACT PODS</h2>
 
     <div class="info-grid">
+
       <div class="info-card">
         <h3>Our Location</h3>
         <p>Kisii, Kenya</p>
@@ -475,13 +525,14 @@
 
       <div class="info-card">
         <h3>Customer Service</h3>
-        <p>Contact us through WhatsApp to make an enquiry or order.</p>
+        <p>Contact us through WhatsApp for enquiries and orders.</p>
       </div>
 
       <div class="info-card">
         <h3>Opening Hours</h3>
-        <p>Please contact us to confirm our current opening hours.</p>
+        <p>Contact us to confirm our current opening hours.</p>
       </div>
+
     </div>
   </section>
 
@@ -489,34 +540,41 @@
   <footer>
     <p>
       &copy; <span id="year"></span>
-      <span>KOBE Restaurant</span>. All rights reserved.
+      <span>PODS Restaurant</span>. All rights reserved.
     </p>
   </footer>
 
 
-  <!-- CART JAVASCRIPT -->
+  <!-- CART AND WEBSITE JAVASCRIPT -->
   <script>
     let cart = [];
+    let isCustomerLoggedIn = false;
+
+    // CHANGE THIS TO YOUR RESTAURANT'S WHATSAPP NUMBER.
+    // Use country code and number without + or spaces.
+    const WHATSAPP_NUMBER = "2547XXXXXXXX";
 
     function addItem(name, price) {
-      const existingItem = cart.find(item => item.name === name);
+      if (!isCustomerLoggedIn) {
+        alert("Please log in before placing an order.");
+        return;
+      }
+
+      const existingItem = cart.find(
+        item => item.name === name
+      );
 
       if (existingItem) {
         existingItem.quantity += 1;
       } else {
         cart.push({
-          name: name,
-          price: price,
+          name,
+          price,
           quantity: 1
         });
       }
 
       updateCart();
-
-      document.getElementById("cart").scrollIntoView({
-        behavior: "smooth",
-        block: "nearest"
-      });
     }
 
     function removeItem(index) {
@@ -533,10 +591,10 @@
       let total = 0;
 
       if (cart.length === 0) {
-        const emptyMessage = document.createElement("p");
-        emptyMessage.className = "muted";
-        emptyMessage.textContent = "Your cart is empty.";
-        cartItems.appendChild(emptyMessage);
+        const empty = document.createElement("p");
+        empty.className = "muted";
+        empty.textContent = "Your cart is empty.";
+        cartItems.appendChild(empty);
       }
 
       cart.forEach((item, index) => {
@@ -547,19 +605,22 @@
         row.className = "cart-item";
 
         const details = document.createElement("span");
+
         details.textContent =
           item.name + " x " + item.quantity +
-          " — KSh " + itemTotal.toLocaleString("en-KE");
+          " — KSh " +
+          itemTotal.toLocaleString("en-KE");
 
-        const removeButton = document.createElement("button");
-        removeButton.className = "remove-btn";
-        removeButton.type = "button";
-        removeButton.textContent = "Remove";
-        removeButton.addEventListener("click", () => {
+        const remove = document.createElement("button");
+        remove.className = "remove-btn";
+        remove.type = "button";
+        remove.textContent = "Remove";
+
+        remove.addEventListener("click", () => {
           removeItem(index);
         });
 
-        row.append(details, removeButton);
+        row.append(details, remove);
         cartItems.appendChild(row);
       });
 
@@ -568,21 +629,22 @@
     }
 
     function checkout() {
+      if (!isCustomerLoggedIn) {
+        alert("Please log in before placing an order.");
+        return;
+      }
+
       if (cart.length === 0) {
-        alert("Please add a meal to your cart first.");
+        alert("Please add a dish to your order first.");
         return;
       }
 
-      const customerNumber = "2547XXXXXXXX";
-
-      if (customerNumber.includes("X")) {
-        alert(
-          "Please replace the WhatsApp number in the website code with your restaurant's correct number."
-        );
+      if (WHATSAPP_NUMBER.includes("X")) {
+        alert("Please add your restaurant's WhatsApp number in the code.");
         return;
       }
 
-      let message = "Hello KOBE Restaurant! I would like to place an order:\n\n";
+      let message = "Hello PODS Restaurant! I would like to order:\n\n";
 
       cart.forEach(item => {
         message +=
@@ -597,13 +659,28 @@
         0
       );
 
-      message += "\nTotal: KSh " + total.toLocaleString("en-KE");
+      message +=
+        "\nTotal: KSh " + total.toLocaleString("en-KE");
 
-      const whatsappURL =
-        "https://wa.me/" + customerNumber +
+      const url =
+        "https://wa.me/" + WHATSAPP_NUMBER +
         "?text=" + encodeURIComponent(message);
 
-      window.open(whatsappURL, "_blank");
+      window.open(url, "_blank");
+    }
+
+    function exploreMenu() {
+      if (isCustomerLoggedIn) {
+        document.getElementById("menu").scrollIntoView({
+          behavior: "smooth"
+        });
+      } else {
+        alert("Please register or log in to view our menu.");
+
+        document.getElementById("accounts").scrollIntoView({
+          behavior: "smooth"
+        });
+      }
     }
 
     updateCart();
@@ -617,7 +694,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 
-  <!-- SUPABASE AND CUSTOMER ACCOUNT JAVASCRIPT -->
+  <!-- SUPABASE, REGISTRATION, LOGIN AND MENU -->
   <script>
     const SUPABASE_URL =
       "https://ibzluxvhguywkueantov.supabase.co";
@@ -630,14 +707,79 @@
       SUPABASE_KEY
     );
 
-    const authMessage = document.getElementById("authMessage");
-    const logoutButton = document.getElementById("logoutButton");
+    const authMessage =
+      document.getElementById("authMessage");
 
-    // REGISTER CUSTOMER
-    document
-      .getElementById("registerForm")
+    const loginStatus =
+      document.getElementById("loginStatus");
+
+    const menuSection =
+      document.getElementById("menu");
+
+    const logoutButton =
+      document.getElementById("logoutButton");
+
+    const verifyPhoneButton =
+      document.getElementById("verifyPhoneButton");
+
+    const otpArea =
+      document.getElementById("otpArea");
+
+
+    // FORMAT KENYAN PHONE NUMBERS
+    function normalizePhone(value) {
+      let phone = value.replace(/[\s()-]/g, "");
+
+      if (phone.startsWith("0")) {
+        phone = "+254" + phone.substring(1);
+      } else if (phone.startsWith("254")) {
+        phone = "+" + phone;
+      }
+
+      return phone;
+    }
+
+
+    // SHOW MENU ONLY WHEN LOGGED IN
+    function updateCustomerView(isLoggedIn, shouldScroll = false) {
+      isCustomerLoggedIn = isLoggedIn;
+
+      menuSection.hidden = !isLoggedIn;
+      logoutButton.hidden = !isLoggedIn;
+      verifyPhoneButton.hidden = !isLoggedIn;
+
+      loginStatus.textContent = isLoggedIn
+        ? "Welcome to PODS! You can now view our dishes and order."
+        : "Please register or log in to view our menu.";
+
+      if (!isLoggedIn) {
+        cart = [];
+        updateCart();
+        otpArea.hidden = true;
+      }
+
+      if (isLoggedIn && shouldScroll) {
+        setTimeout(() => {
+          menuSection.scrollIntoView({
+            behavior: "smooth"
+          });
+        }, 400);
+      }
+    }
+
+
+    // REGISTER A CUSTOMER
+    document.getElementById("registerForm")
       .addEventListener("submit", async function(event) {
         event.preventDefault();
+
+        const name =
+          document.getElementById("registerName").value.trim();
+
+        const rawPhone =
+          document.getElementById("registerPhone").value.trim();
+
+        const phone = normalizePhone(rawPhone);
 
         const email =
           document.getElementById("registerEmail").value.trim();
@@ -645,12 +787,25 @@
         const password =
           document.getElementById("registerPassword").value;
 
-        authMessage.textContent = "Creating your account...";
+        if (!/^\+254[17]\d{8}$/.test(phone)) {
+          authMessage.textContent =
+            "Enter a valid Kenyan phone number, such as 0712345678 or +254712345678.";
+          return;
+        }
+
+        authMessage.textContent = "Creating your PODS account...";
 
         const { data, error } =
           await supabaseClient.auth.signUp({
             email: email,
-            password: password
+            password: password,
+
+            options: {
+              data: {
+                full_name: name,
+                phone: phone
+              }
+            }
           });
 
         if (error) {
@@ -658,38 +813,164 @@
           return;
         }
 
+        this.reset();
+
         if (data.session) {
           authMessage.textContent =
-            "Registration successful! You are logged in.";
+            "Account created! Now verify your phone number.";
 
-          logoutButton.hidden = false;
+          await sendPhoneVerification();
         } else {
           authMessage.textContent =
-            "Registration successful! Please check your email to confirm your account before logging in.";
+            "Account created! Check your email to confirm it. Then log in and verify your phone number.";
         }
-
-        this.reset();
       });
 
 
-    // CUSTOMER LOGIN
-    document
-      .getElementById("loginForm")
+    // LOGIN USING EMAIL OR VERIFIED PHONE
+    document.getElementById("loginForm")
       .addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        const email =
-          document.getElementById("loginEmail").value.trim();
+        const identifier =
+          document.getElementById("loginIdentifier").value.trim();
 
         const password =
           document.getElementById("loginPassword").value;
 
-        authMessage.textContent = "Logging in...";
+        authMessage.textContent = "Checking your login details...";
 
-        const { data, error } =
-          await supabaseClient.auth.signInWithPassword({
-            email: email,
+        let credentials;
+
+        if (identifier.includes("@")) {
+          credentials = {
+            email: identifier,
             password: password
+          };
+        } else {
+          const phone = normalizePhone(identifier);
+
+          if (!/^\+254[17]\d{8}$/.test(phone)) {
+            authMessage.textContent =
+              "Enter a valid email address or Kenyan phone number.";
+            return;
+          }
+
+          credentials = {
+            phone: phone,
+            password: password
+          };
+        }
+
+        const { error } =
+          await supabaseClient.auth.signInWithPassword(credentials);
+
+        if (error) {
+          authMessage.textContent = error.message;
+          return;
+        }
+
+        authMessage.textContent =
+          "Login successful! Welcome to PODS.";
+
+        this.reset();
+
+        document.getElementById("menu").scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+
+
+    // SEND PHONE VERIFICATION CODE
+    async function sendPhoneVerification() {
+      authMessage.textContent =
+        "Preparing phone verification...";
+
+      const { data, error: userError } =
+        await supabaseClient.auth.getUser();
+
+      if (userError || !data.user) {
+        authMessage.textContent =
+          "Please log in before verifying your phone.";
+        return;
+      }
+
+      const user = data.user;
+
+      const savedPhone =
+        user.user_metadata?.phone;
+
+      if (!savedPhone) {
+        authMessage.textContent =
+          "No phone number was saved to this account.";
+        return;
+      }
+
+      const phone = normalizePhone(savedPhone);
+
+      if (
+        user.phone === phone &&
+        user.phone_confirmed_at
+      ) {
+        authMessage.textContent =
+          "Your phone number is already verified.";
+        otpArea.hidden = true;
+        return;
+      }
+
+      const { error } =
+        await supabaseClient.auth.updateUser({
+          phone: phone
+        });
+
+      if (error) {
+        authMessage.textContent =
+          "Phone verification could not start: " + error.message;
+        return;
+      }
+
+      authMessage.textContent =
+        "A verification code has been sent to " + phone + ".";
+
+      otpArea.hidden = false;
+    }
+
+    verifyPhoneButton.addEventListener(
+      "click",
+      sendPhoneVerification
+    );
+
+
+    // CONFIRM PHONE VERIFICATION CODE
+    document.getElementById("confirmPhoneButton")
+      .addEventListener("click", async function() {
+        const token =
+          document.getElementById("phoneOtp").value.trim();
+
+        if (!token) {
+          authMessage.textContent =
+            "Please enter the verification code.";
+          return;
+        }
+
+        const { data, error: userError } =
+          await supabaseClient.auth.getUser();
+
+        if (userError || !data.user) {
+          authMessage.textContent =
+            "Please log in again before verifying your phone.";
+          return;
+        }
+
+        const phone = normalizePhone(
+          data.user.user_metadata.phone
+        );
+
+        const { error } =
+          await supabaseClient.auth.verifyOtp({
+            phone: phone,
+            token: token,
+            type: "phone_change"
           });
 
         if (error) {
@@ -698,15 +979,14 @@
         }
 
         authMessage.textContent =
-          "Welcome back! You are logged in.";
+          "Your phone number has been verified. You can now log in using your phone number or email.";
 
-        logoutButton.hidden = false;
-
-        this.reset();
+        otpArea.hidden = true;
+        document.getElementById("phoneOtp").value = "";
       });
 
 
-    // CUSTOMER LOGOUT
+    // LOG OUT
     logoutButton.addEventListener("click", async function() {
       authMessage.textContent = "Logging out...";
 
@@ -718,231 +998,141 @@
         return;
       }
 
-      authMessage.textContent = "You have logged out.";
-      logoutButton.hidden = true;
+      authMessage.textContent =
+        "You have logged out successfully.";
     });
 
 
-    // CHECK WHETHER CUSTOMER IS ALREADY LOGGED IN
+    // LOAD AVAILABLE DISHES
+    async function loadKobeMenu() {
+      const foodGrid =
+        document.getElementById("food-grid");
+
+      foodGrid.textContent = "Loading our menu...";
+
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("id, name, description, price, image_url")
+        .eq("available", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        foodGrid.textContent =
+          "Unable to load our menu. Please try again later.";
+
+        console.error("Menu loading error:", error);
+        return;
+      }
+
+      foodGrid.replaceChildren();
+
+      if (!data || data.length === 0) {
+        foodGrid.textContent =
+          "No dishes are currently available.";
+        return;
+      }
+
+      data.forEach(product => {
+        const card = document.createElement("div");
+        card.className = "food-card";
+
+        const image = document.createElement("img");
+
+        image.src =
+          product.image_url ||
+          "https://placehold.co/700x450?text=PODS+Food";
+
+        image.alt = product.name || "PODS meal";
+        image.loading = "lazy";
+
+        image.onerror = function() {
+          this.onerror = null;
+          this.src =
+            "https://placehold.co/700x450?text=PODS+Food";
+        };
+
+        const info = document.createElement("div");
+        info.className = "food-info";
+
+        const name = document.createElement("h3");
+        name.textContent = product.name;
+
+        const description = document.createElement("p");
+        description.textContent =
+          product.description || "";
+
+        const price = document.createElement("div");
+        price.className = "price";
+
+        price.textContent =
+          "KSh " +
+          Number(product.price).toLocaleString("en-KE");
+
+        const button = document.createElement("button");
+        button.className = "order-btn";
+        button.type = "button";
+        button.textContent = "ADD TO ORDER";
+
+        button.addEventListener("click", function() {
+          addItem(product.name, Number(product.price));
+        });
+
+        info.append(
+          name,
+          description,
+          price,
+          button
+        );
+
+        card.append(image, info);
+        foodGrid.appendChild(card);
+      });
+    }
+
+
+    // WATCH FOR LOGIN AND LOGOUT
+    supabaseClient.auth.onAuthStateChange(
+      (event, session) => {
+        const loggedIn = !!session;
+
+        updateCustomerView(
+          loggedIn,
+          event === "SIGNED_IN"
+        );
+
+        if (loggedIn && event !== "TOKEN_REFRESHED") {
+          setTimeout(() => {
+            loadKobeMenu();
+          }, 0);
+        }
+      }
+    );
+
+
+    // CHECK IF CUSTOMER IS ALREADY LOGGED IN
     async function checkCustomerSession() {
       const { data, error } =
         await supabaseClient.auth.getSession();
 
       if (error) {
         authMessage.textContent = error.message;
+        updateCustomerView(false);
         return;
       }
 
-      logoutButton.hidden = !data.session;
+      const loggedIn = !!data.session;
+
+      updateCustomerView(loggedIn);
+
+      if (loggedIn) {
+        loadKobeMenu();
+      }
     }
 
     checkCustomerSession();
-
-
-    
-const SUPABASE_URL =
-  "https://ibzluxvhguywkueantov.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_cRpVMbPKhi1Ex7cKWUP3FA_15H5P0d2";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-const authMessage = document.getElementById("authMessage");
-const loginStatus = document.getElementById("loginStatus");
-const logoutButton = document.getElementById("logoutButton");
-const menuSection = document.getElementById("menu");
-
-// Show or hide the menu depending on login status
-function updateCustomerView(isLoggedIn) {
-  menuSection.hidden = !isLoggedIn;
-  logoutButton.hidden = !isLoggedIn;
-
-  loginStatus.textContent = isLoggedIn
-    ? "You are logged in. Welcome to KOBE! You can now view our menu and order."
-    : "Please register or log in to view our menu.";
-
-  if (!isLoggedIn) {
-    cart = [];
-    updateCart();
-  }
-}
-
-// REGISTER
-document.getElementById("registerForm")
-  .addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const email =
-      document.getElementById("registerEmail").value.trim();
-
-    const password =
-      document.getElementById("registerPassword").value;
-
-    authMessage.textContent = "Creating your account...";
-
-    const { data, error } = await supabaseClient.auth.signUp({
-      email,
-      password
-    });
-
-    if (error) {
-      authMessage.textContent = error.message;
-      return;
-    }
-
-    this.reset();
-
-    if (data.session) {
-      authMessage.textContent = "Registration successful!";
-    } else {
-      authMessage.textContent =
-        "Account created. Please confirm your email, then log in.";
-    }
-  });
-
-// LOGIN
-document.getElementById("loginForm")
-  .addEventListener("submit", async function(event) {
-    event.preventDefault();
-
-    const email =
-      document.getElementById("loginEmail").value.trim();
-
-    const password =
-      document.getElementById("loginPassword").value;
-
-    authMessage.textContent = "Checking your login details...";
-
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      authMessage.textContent = error.message;
-      return;
-    }
-
-    authMessage.textContent = "Login successful!";
-    this.reset();
-  });
-
-// LOGOUT
-logoutButton.addEventListener("click", async function() {
-  authMessage.textContent = "Logging out...";
-
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    authMessage.textContent = error.message;
-    return;
-  }
-
-  authMessage.textContent = "You have logged out.";
-});
-
-// MONITOR LOGIN AND LOGOUT
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  const isLoggedIn = !!session;
-
-  updateCustomerView(isLoggedIn);
-
-  if (isLoggedIn) {
-    loadKobeMenu();
-  }
-});
-
-// CHECK EXISTING SESSION
-async function checkCustomerSession() {
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-
-  if (error) {
-    authMessage.textContent = error.message;
-    updateCustomerView(false);
-    return;
-  }
-
-  const isLoggedIn = !!data.session;
-
-  updateCustomerView(isLoggedIn);
-
-  if (isLoggedIn) {
-    loadKobeMenu();
-  }
-}
-
-// LOAD MENU ONLY AFTER LOGIN
-async function loadKobeMenu() {
-  const foodGrid = document.getElementById("food-grid");
-
-  foodGrid.textContent = "Loading our menu...";
-
-  const { data, error } = await supabaseClient
-    .from("products")
-    .select("id, name, description, price, image_url")
-    .eq("available", true)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    foodGrid.textContent = "Unable to load menu. Please try again.";
-    console.error(error);
-    return;
-  }
-
-  foodGrid.replaceChildren();
-
-  if (!data || data.length === 0) {
-    foodGrid.textContent = "No dishes are currently available.";
-    return;
-  }
-
-  data.forEach(product => {
-    const card = document.createElement("div");
-    card.className = "food-card";
-
-    const img = document.createElement("img");
-    img.src = product.image_url ||
-      "https://placehold.co/700x450?text=KOBE+Food";
-    img.alt = product.name;
-
-    const info = document.createElement("div");
-    info.className = "food-info";
-
-    const name = document.createElement("h3");
-    name.textContent = product.name;
-
-    const description = document.createElement("p");
-    description.textContent = product.description || "";
-
-    const price = document.createElement("div");
-    price.className = "price";
-    price.textContent =
-      "KSh " + Number(product.price).toLocaleString("en-KE");
-
-    const button = document.createElement("button");
-    button.className = "order-btn";
-    button.textContent = "ADD TO ORDER";
-    button.type = "button";
-
-    button.addEventListener("click", () => {
-      addItem(product.name, Number(product.price));
-    });
-
-    info.append(name, description, price, button);
-    card.append(img, info);
-    foodGrid.appendChild(card);
-  });
-}
-
-checkCustomerSession();
-
 
   </script>
 
 </body>
 </html>
+
