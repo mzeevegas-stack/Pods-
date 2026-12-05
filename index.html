@@ -688,6 +688,67 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
+// CUSTOMER REGISTRATION
+document.getElementById("registerForm")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("registerEmail").value;
+    const password = document.getElementById("registerPassword").value;
+    const message = document.getElementById("authMessage");
+
+    message.textContent = "Creating your account...";
+
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    message.textContent = data.session
+      ? "Registration successful! You are logged in."
+      : "Registration successful! Check your email to confirm your account.";
+  });
+
+// CUSTOMER LOGIN
+document.getElementById("loginForm")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value;
+    const password = document.getElementById("loginPassword").value;
+    const message = document.getElementById("authMessage");
+
+    message.textContent = "Logging in...";
+
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    message.textContent = "Welcome back! You are logged in.";
+    document.getElementById("logoutButton").hidden = false;
+  });
+
+// CUSTOMER LOGOUT
+document.getElementById("logoutButton")
+  .addEventListener("click", async function() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    document.getElementById("authMessage").textContent =
+      error ? error.message : "You have logged out.";
+
+    document.getElementById("logoutButton").hidden = true;
+  });
 
 
 async function loadKobeMenu() {
