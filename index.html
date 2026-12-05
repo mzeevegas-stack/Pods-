@@ -347,7 +347,7 @@
   </section>
 
   <!-- MENU -->
-  <section id="menu">
+  <section id="menu" hidden>
     <h2 class="section-title">OUR MENU</h2>
 
     <p class="muted" style="text-align:center; margin-bottom:25px;">
@@ -458,6 +458,9 @@
       </div>
 
     </div>
+    <p id="loginStatus" class="message" aria-live="polite">
+  Please register or log in to view our menu.
+    </p>
   </section>
 
   <!-- CONTACT -->
@@ -736,90 +739,208 @@
     checkCustomerSession();
 
 
-    // LOAD PRODUCTS FROM SUPABASE
-    async function loadKobeMenu() {
-      const foodGrid = document.getElementById("food-grid");
+    
+const SUPABASE_URL =
+  "https://ibzluxvhguywkueantov.supabase.co";
 
-      foodGrid.textContent = "Loading our menu...";
+const SUPABASE_KEY =
+  "sb_publishable_cRpVMbPKhi1Ex7cKWUP3FA_15H5P0d2";
 
-      const { data, error } = await supabaseClient
-        .from("products")
-        .select("id, name, description, price, image_url")
-        .eq("available", true)
-        .order("created_at", { ascending: false });
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-      if (error) {
-        foodGrid.textContent =
-          "Unable to load our menu. Please try again later.";
+const authMessage = document.getElementById("authMessage");
+const loginStatus = document.getElementById("loginStatus");
+const logoutButton = document.getElementById("logoutButton");
+const menuSection = document.getElementById("menu");
 
-        console.error("Menu loading error:", error);
-        return;
-      }
+// Show or hide the menu depending on login status
+function updateCustomerView(isLoggedIn) {
+  menuSection.hidden = !isLoggedIn;
+  logoutButton.hidden = !isLoggedIn;
 
-      foodGrid.replaceChildren();
+  loginStatus.textContent = isLoggedIn
+    ? "You are logged in. Welcome to KOBE! You can now view our menu and order."
+    : "Please register or log in to view our menu.";
 
-      if (!data || data.length === 0) {
-        foodGrid.textContent =
-          "Our menu is being updated. Please check again soon.";
-        return;
-      }
+  if (!isLoggedIn) {
+    cart = [];
+    updateCart();
+  }
+}
 
-      data.forEach(product => {
-        const card = document.createElement("div");
-        card.className = "food-card";
+// REGISTER
+document.getElementById("registerForm")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-        const image = document.createElement("img");
+    const email =
+      document.getElementById("registerEmail").value.trim();
 
-        image.src =
-          product.image_url ||
-          "https://placehold.co/700x450?text=KOBE+Food";
+    const password =
+      document.getElementById("registerPassword").value;
 
-        image.alt = product.name || "KOBE meal";
-        image.loading = "lazy";
+    authMessage.textContent = "Creating your account...";
 
-        image.onerror = function() {
-          this.src = "https://placehold.co/700x450?text=KOBE+Food";
-        };
+    const { data, error } = await supabaseClient.auth.signUp({
+      email,
+      password
+    });
 
-        const info = document.createElement("div");
-        info.className = "food-info";
-
-        const name = document.createElement("h3");
-        name.textContent = product.name;
-
-        const description = document.createElement("p");
-        description.textContent = product.description || "";
-
-        const price = document.createElement("div");
-        price.className = "price";
-
-        price.textContent =
-          "KSh " + Number(product.price).toLocaleString("en-KE");
-
-        const button = document.createElement("button");
-        button.className = "order-btn";
-        button.type = "button";
-        button.textContent = "ADD TO ORDER";
-
-        button.addEventListener("click", function() {
-          addItem(product.name, Number(product.price));
-        });
-
-        info.append(
-          name,
-          description,
-          price,
-          button
-        );
-
-        card.append(image, info);
-
-        foodGrid.appendChild(card);
-      });
+    if (error) {
+      authMessage.textContent = error.message;
+      return;
     }
 
-    // START LOADING THE MENU
+    this.reset();
+
+    if (data.session) {
+      authMessage.textContent = "Registration successful!";
+    } else {
+      authMessage.textContent =
+        "Account created. Please confirm your email, then log in.";
+    }
+  });
+
+// LOGIN
+document.getElementById("loginForm")
+  .addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const email =
+      document.getElementById("loginEmail").value.trim();
+
+    const password =
+      document.getElementById("loginPassword").value;
+
+    authMessage.textContent = "Checking your login details...";
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      authMessage.textContent = error.message;
+      return;
+    }
+
+    authMessage.textContent = "Login successful!";
+    this.reset();
+  });
+
+// LOGOUT
+logoutButton.addEventListener("click", async function() {
+  authMessage.textContent = "Logging out...";
+
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    authMessage.textContent = error.message;
+    return;
+  }
+
+  authMessage.textContent = "You have logged out.";
+});
+
+// MONITOR LOGIN AND LOGOUT
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  const isLoggedIn = !!session;
+
+  updateCustomerView(isLoggedIn);
+
+  if (isLoggedIn) {
     loadKobeMenu();
+  }
+});
+
+// CHECK EXISTING SESSION
+async function checkCustomerSession() {
+  const { data, error } =
+    await supabaseClient.auth.getSession();
+
+  if (error) {
+    authMessage.textContent = error.message;
+    updateCustomerView(false);
+    return;
+  }
+
+  const isLoggedIn = !!data.session;
+
+  updateCustomerView(isLoggedIn);
+
+  if (isLoggedIn) {
+    loadKobeMenu();
+  }
+}
+
+// LOAD MENU ONLY AFTER LOGIN
+async function loadKobeMenu() {
+  const foodGrid = document.getElementById("food-grid");
+
+  foodGrid.textContent = "Loading our menu...";
+
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("id, name, description, price, image_url")
+    .eq("available", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    foodGrid.textContent = "Unable to load menu. Please try again.";
+    console.error(error);
+    return;
+  }
+
+  foodGrid.replaceChildren();
+
+  if (!data || data.length === 0) {
+    foodGrid.textContent = "No dishes are currently available.";
+    return;
+  }
+
+  data.forEach(product => {
+    const card = document.createElement("div");
+    card.className = "food-card";
+
+    const img = document.createElement("img");
+    img.src = product.image_url ||
+      "https://placehold.co/700x450?text=KOBE+Food";
+    img.alt = product.name;
+
+    const info = document.createElement("div");
+    info.className = "food-info";
+
+    const name = document.createElement("h3");
+    name.textContent = product.name;
+
+    const description = document.createElement("p");
+    description.textContent = product.description || "";
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent =
+      "KSh " + Number(product.price).toLocaleString("en-KE");
+
+    const button = document.createElement("button");
+    button.className = "order-btn";
+    button.textContent = "ADD TO ORDER";
+    button.type = "button";
+
+    button.addEventListener("click", () => {
+      addItem(product.name, Number(product.price));
+    });
+
+    info.append(name, description, price, button);
+    card.append(img, info);
+    foodGrid.appendChild(card);
+  });
+}
+
+checkCustomerSession();
+
 
   </script>
 
