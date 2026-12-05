@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KOBE | Luxury Restaurant</title>
+<title>PODS| Luxury Restaurant</title>
 
 <style>
 * {
@@ -465,7 +465,7 @@ function checkout() {
     return;
   }
 
-  let message = "Hello KOBE! I would like to order:\n\n";
+  let message = "Hello PODS! I would like to order:\n\n";
   let total = 0;
 
   cart.forEach(item => {
@@ -476,7 +476,7 @@ function checkout() {
   message += "\nTotal: KSh " + total;
 
   // Replace with your actual WhatsApp number.
-  let phone = "254700000000";
+  let phone = "2540185933453";
 
   window.open(
     "https://wa.me/" + phone +
