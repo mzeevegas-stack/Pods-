@@ -256,7 +256,7 @@ footer span {
 <body>
 
 <header>
-  <div class="logo">KOBE</div>
+  <div class="logo">PODS</div>
 
   <nav>
     <a href="#home">Home</a>
@@ -306,31 +306,76 @@ footer span {
   </div>
 </section>
 
+
 <section id="accounts">
   <h2 class="section-title">CUSTOMER ACCOUNT</h2>
 
   <div class="info-grid">
+
     <div class="info-card">
-      <h3>Register</h3>
-      <p>Create an account to enjoy a more convenient
-      customer experience.</p>
-      <p>Customer registration is coming soon.</p>
+      <h3>Create Account</h3>
+      <p>Register to enjoy a convenient KOBE experience.</p>
+
+      <form id="registerForm">
+        <input
+          type="email"
+          id="registerEmail"
+          placeholder="Your email address"
+          required
+        >
+
+        <input
+          type="password"
+          id="registerPassword"
+          placeholder="Create password (at least 8 characters)"
+          minlength="8"
+          required
+        >
+
+        <button type="submit" class="order-btn">
+          REGISTER
+        </button>
+      </form>
     </div>
 
     <div class="info-card">
-      <h3>Login</h3>
-      <p>Existing customers will be able to access
-      their accounts here.</p>
-      <p>Secure login is coming soon.</p>
+      <h3>Customer Login</h3>
+      <p>Welcome back to KOBE.</p>
+
+      <form id="loginForm">
+        <input
+          type="email"
+          id="loginEmail"
+          placeholder="Your email address"
+          required
+        >
+
+        <input
+          type="password"
+          id="loginPassword"
+          placeholder="Your password"
+          required
+        >
+
+        <button type="submit" class="order-btn">
+          LOGIN
+        </button>
+      </form>
+
+      <button id="logoutButton" class="order-btn" type="button" hidden>
+        LOGOUT
+      </button>
     </div>
 
     <div class="info-card">
       <h3>Online Payments</h3>
-      <p>Secure online checkout will be available
-      after payment integration.</p>
-      <p>Online payments are coming soon.</p>
+      <p>Secure payment integration is our next stage.</p>
+      <p>Coming soon.</p>
     </div>
+
   </div>
+
+  <p id="authMessage" aria-live="polite"></p>
 </section>
 
 <section id="contact">
@@ -424,7 +469,7 @@ function checkout() {
   message += "\nTotal: KSh " + total;
 
   // Replace with your actual WhatsApp number.
-  let phone = "254700000000";
+  let phone = "2540185933453";
 
   window.open(
     "https://wa.me/" + phone +
