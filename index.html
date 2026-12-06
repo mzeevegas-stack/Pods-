@@ -677,46 +677,84 @@ function addItem(productId, name, price) {
         "Total: KSh " + total.toLocaleString("en-KE");
     }
 
-    function checkout() {
-      if (!isCustomerLoggedIn) {
-        alert("Please log in before placing an order.");
-        return;
+    
+async function checkout() {
+  if (!isCustomerLoggedIn) {
+    alert("Please log in before placing an order.");
+    return;
+  }
+
+  if (cart.length === 0) {
+    alert("Your cart is empty. Please add a dish first.");
+    return;
+  }
+
+  const customerName =
+    document.getElementById("checkoutName").value.trim();
+
+  const phone =
+    document.getElementById("checkoutPhone").value.trim();
+
+  const address =
+    document.getElementById("checkoutAddress").value.trim();
+
+  const message =
+    document.getElementById("checkoutMessage");
+
+  if (!customerName || !phone || !address) {
+    message.textContent =
+      "Please fill in your name, phone number and delivery address.";
+    return;
+  }
+
+  const button = document.querySelector(
+    '#cart button[onclick="checkout()"]'
+  );
+
+  button.disabled = true;
+  button.textContent = "SUBMITTING ORDER...";
+  message.textContent = "Please wait while we submit your order.";
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      "place_order",
+      {
+        p_customer_name: customerName,
+        p_phone: phone,
+        p_delivery_address: address,
+        p_items: cart.map(item => ({
+          product_id: item.product_id,
+          quantity: item.quantity
+        }))
       }
+    );
 
-      if (cart.length === 0) {
-        alert("Please add a dish to your order first.");
-        return;
-      }
-
-      if (WHATSAPP_NUMBER.includes("X")) {
-        alert("Please add your restaurant's WhatsApp number in the code.");
-        return;
-      }
-
-      let message = "Hello PODS Restaurant! I would like to order:\n\n";
-
-      cart.forEach(item => {
-        message +=
-          item.name + " x " + item.quantity +
-          " = KSh " +
-          (item.price * item.quantity).toLocaleString("en-KE") +
-          "\n";
-      });
-
-      const total = cart.reduce(
-        (sum, item) => sum + item.price * item.quantity,
-        0
-      );
-
-      message +=
-        "\nTotal: KSh " + total.toLocaleString("en-KE");
-
-      const url =
-        "https://wa.me/" + WHATSAPP_NUMBER +
-        "?text=" + encodeURIComponent(message);
-
-      window.open(url, "_blank");
+    if (error) {
+      throw error;
     }
+
+    message.textContent =
+      "Your order has been submitted successfully! Order reference: " + data;
+
+    cart = [];
+    updateCart();
+
+    document.getElementById("checkoutName").value = "";
+    document.getElementById("checkoutPhone").value = "";
+    document.getElementById("checkoutAddress").value = "";
+
+  } catch (error) {
+    console.error("Order submission error:", error);
+
+    message.textContent =
+      "We could not submit your order: " + error.message;
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "PLACE ORDER";
+  }
+}
+
 
     function exploreMenu() {
       if (isCustomerLoggedIn) {
