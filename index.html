@@ -600,28 +600,31 @@
     // Use country code and number without + or spaces.
     const WHATSAPP_NUMBER = "2547XXXXXXXX";
 
-    function addItem(name, price) {
-      if (!isCustomerLoggedIn) {
-        alert("Please log in before placing an order.");
-        return;
-      }
+    
+function addItem(productId, name, price) {
+  if (!isCustomerLoggedIn) {
+    alert("Please log in before placing an order.");
+    return;
+  }
 
-      const existingItem = cart.find(
-        item => item.name === name
-      );
+  const existingItem = cart.find(
+    item => item.product_id === productId
+  );
 
-      if (existingItem) {
-        existingItem.quantity += 1;
-      } else {
-        cart.push({
-          name,
-          price,
-          quantity: 1
-        });
-      }
+  if (existingItem) {
+    existingItem.quantity += 1;
+  } else {
+    cart.push({
+      product_id: productId,
+      name: name,
+      price: price,
+      quantity: 1
+    });
+  }
 
-      updateCart();
-    }
+  updateCart();
+}
+
 
     function removeItem(index) {
       cart.splice(index, 1);
