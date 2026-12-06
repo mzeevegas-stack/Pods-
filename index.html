@@ -357,13 +357,46 @@
         <p class="muted">Your cart is empty.</p>
       </div>
 
-      <div class="cart-total" id="cart-total">
-        Total: KSh 0
-      </div>
+      
+<div class="cart-total" id="cart-total">
+  Total: KSh 0
+</div>
 
-      <button class="order-btn" type="button" onclick="checkout()">
-        CHECKOUT ON WHATSAPP
-      </button>
+<h3>Delivery Details</h3>
+
+<input
+  type="text"
+  id="checkoutName"
+  placeholder="Customer full name"
+  autocomplete="name"
+  required
+>
+
+<input
+  type="tel"
+  id="checkoutPhone"
+  placeholder="Phone number"
+  autocomplete="tel"
+  required
+>
+
+<input
+  type="text"
+  id="checkoutAddress"
+  placeholder="Delivery address, estate or landmark"
+  required
+>
+
+<button
+  class="order-btn"
+  type="button"
+  onclick="checkout()"
+>
+  PLACE ORDER
+</button>
+
+<p id="checkoutMessage" class="message" aria-live="polite"></p>
+
     </div>
   </section>
 
