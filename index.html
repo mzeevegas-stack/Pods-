@@ -888,11 +888,12 @@ async function checkout() {
             password: password,
 
             options: {
-              data: {
-                full_name: name,
-                phone: phone
-              }
-            }
+  emailRedirectTo: "https://mzeevegas-stack.github.io/Pods-/",
+  data: {
+    full_name: name,
+    phone: phone
+  }
+    }
           });
 
         if (error) {
