@@ -1123,7 +1123,7 @@ function addItem(productId, name, price) {
         button.textContent = "ADD TO ORDER";
 
         button.addEventListener("click", function() {
-          addItem(product.name, Number(product.price));
+          addItem(product.id, product.name, Number(product.price));
         });
 
         info.append(
