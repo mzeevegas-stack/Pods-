@@ -1,1231 +1,449 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
   <title>PODS Restaurant | Quality Dining</title>
-
   <style>
-    :root {
-      --gold: #d4af37;
-      --black: #090909;
-      --dark: #171717;
-      --muted: #c0c0c0;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    body {
-      background: var(--black);
-      color: white;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    header {
-      background: #050505;
-      border-bottom: 1px solid var(--gold);
-      padding: 16px 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .logo {
-      color: var(--gold);
-      font-size: 28px;
-      font-weight: bold;
-      letter-spacing: 4px;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    nav a {
-      color: white;
-      text-decoration: none;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    .hero {
-      min-height: 480px;
-      padding: 85px 7%;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.4)),
-        url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80")
-        center/cover;
-    }
-
-    .hero-content {
-      max-width: 650px;
-    }
-
-    .hero h1 {
-      color: var(--gold);
-      font-size: clamp(40px, 7vw, 65px);
-      line-height: 1.1;
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      font-size: 18px;
-      margin-bottom: 20px;
-      color: #eee;
-    }
-
-    .btn {
-      display: inline-block;
-      background: var(--gold);
-      color: black;
-      border: none;
-      border-radius: 4px;
-      padding: 12px 22px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .btn:hover,
-    .order-btn:hover {
-      background: #f0d36b;
-    }
-
-    section {
-      padding: 60px 7%;
-    }
-
-    .section-title {
-      color: var(--gold);
-      text-align: center;
-      font-size: 30px;
-      margin-bottom: 28px;
-    }
-
-    .about-content {
-      max-width: 850px;
-      margin: auto;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .food-grid,
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-    }
-
-    .food-card,
-    .info-card,
-    .cart-box {
-      background: var(--dark);
-      border: 1px solid #333;
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .food-card img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      display: block;
-      background: #222;
-    }
-
-    .food-info {
-      padding: 18px;
-    }
-
-    .food-info h3,
-    .info-card h3,
-    .cart-box h3 {
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-
-    .food-info p,
-    .info-card p {
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .price {
-      color: var(--gold);
-      font-size: 19px;
-      font-weight: bold;
-      margin: 12px 0;
-    }
-
-    .order-btn {
-      width: 100%;
-      background: var(--gold);
-      color: black;
-      border: none;
-      border-radius: 4px;
-      padding: 12px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .cart-box {
-      padding: 22px;
-      margin-top: 35px;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid #333;
-      padding: 12px 0;
-    }
-
-    .remove-btn {
-      background: #922;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      padding: 7px 10px;
-      cursor: pointer;
-    }
-
-    .cart-total {
-      color: var(--gold);
-      font-size: 21px;
-      font-weight: bold;
-      margin: 18px 0;
-    }
-
-    .info-card {
-      padding: 22px;
-    }
-
-    input {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      margin: 10px 0;
-      border: 1px solid #555;
-      border-radius: 4px;
-      background: #090909;
-      color: white;
-      font-size: 15px;
-    }
-
-    input:focus {
-      outline: 1px solid var(--gold);
-    }
-
-    .message {
-      color: var(--gold);
-      margin-top: 12px;
-      overflow-wrap: anywhere;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    .account-note {
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #050505;
-      border-top: 1px solid var(--gold);
-      color: var(--muted);
-    }
-
-    footer span {
-      color: var(--gold);
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 12px;
-      }
-
-      .hero {
-        min-height: 400px;
-      }
-
-      section {
-        padding: 45px 5%;
-      }
-    }
+    :root{--gold:#d4af37;--black:#090909;--dark:#171717;--panel:#202020;--muted:#c0c0c0;--line:#383838;--danger:#a83232;--green:#287a48}
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    [hidden]{display:none!important}
+    body{background:var(--black);color:#fff;font-family:Arial,sans-serif;line-height:1.6}
+    a{color:var(--gold)}
+    header{background:#050505;border-bottom:1px solid var(--gold);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:100}
+    .logo{color:var(--gold);font-size:28px;font-weight:bold;letter-spacing:4px}
+    nav{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+    nav a{color:#fff;text-decoration:none;font-size:14px}
+    nav a:hover,nav a.active{color:var(--gold)}
+    .nav-logout{background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:6px 10px;cursor:pointer;font-weight:bold}
+    .hero{min-height:440px;padding:80px 7%;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.38)),url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover}
+    .hero-content{max-width:650px}.hero h1{color:var(--gold);font-size:clamp(40px,7vw,65px);line-height:1.1;margin-bottom:18px}.hero p{font-size:18px;margin-bottom:20px;color:#eee}
+    .btn,.order-btn{display:inline-block;background:var(--gold);color:#090909;border:0;border-radius:5px;padding:12px 20px;font-weight:bold;cursor:pointer;text-decoration:none}
+    .btn:hover,.order-btn:hover{background:#f0d36b}.btn:disabled,.order-btn:disabled{opacity:.55;cursor:not-allowed}
+    section{padding:55px 7%}.section-title{color:var(--gold);text-align:center;font-size:30px;margin-bottom:25px}
+    .about-content{max-width:850px;margin:auto;text-align:center;color:var(--muted)}.about-content p{margin:10px 0}
+    .muted{color:var(--muted)}.message{color:var(--gold);margin-top:12px;overflow-wrap:anywhere}.small-note{font-size:13px;color:var(--muted);margin-top:8px}
+    .food-grid,.info-grid,.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+    .food-card,.info-card,.cart-box,.order-card{background:var(--dark);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+    .food-card img{width:100%;height:185px;object-fit:cover;display:block;background:#222}.food-info,.info-card{padding:18px}.food-info h3,.info-card h3,.cart-box h3,.order-card h3{color:var(--gold);margin-bottom:8px}.food-info p,.info-card p{color:var(--muted);margin-bottom:9px}
+    .price{color:var(--gold);font-size:19px;font-weight:bold;margin:10px 0}.order-btn{width:100%;padding:11px}
+    .category-tabs{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin:20px 0 26px}.category-tabs button{background:#242424;color:#fff;border:1px solid #555;border-radius:20px;padding:9px 15px;cursor:pointer}.category-tabs button.active,.category-tabs button:hover{background:var(--gold);color:#090909;border-color:var(--gold)}
+    .cart-box{padding:20px;margin-top:28px}.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 0}.remove-btn{background:var(--danger);color:white;border:0;border-radius:4px;padding:7px 10px;cursor:pointer}.cart-total{color:var(--gold);font-size:21px;font-weight:bold;margin:18px 0}
+    input,textarea,select{display:block;width:100%;padding:12px;margin:10px 0;border:1px solid #555;border-radius:5px;background:#090909;color:white;font-size:15px}input:focus,textarea:focus,select:focus{outline:1px solid var(--gold)}textarea{min-height:90px;resize:vertical}
+    .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.gallery-grid img{width:100%;height:230px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+    .status-track{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin:15px 0}.status-step{border:1px solid #555;border-radius:7px;padding:10px;text-align:center;color:var(--muted);font-size:13px}.status-step.current{border-color:var(--gold);color:var(--gold);background:#2a2414}.status-step.done{border-color:var(--green);color:#8cdaa9}
+    .order-card{padding:17px;margin:14px 0}.order-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;color:var(--muted);font-size:13px}.pill{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:3px 9px;border-radius:20px;font-size:12px}
+    .staff-order-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.staff-order-actions select{max-width:240px;margin:0}.two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+    footer{text-align:center;padding:25px;background:#050505;border-top:1px solid var(--gold);color:var(--muted)}footer span{color:var(--gold)}
+    @media(max-width:650px){header{justify-content:center}nav{justify-content:center;gap:10px}nav a{font-size:13px}.hero{min-height:390px;padding:65px 6%}section{padding:42px 5%}.section-title{font-size:26px}.cart-item{align-items:flex-start}}
   </style>
 </head>
-
 <body>
+  <header>
+    <div class="logo">PODS</div>
+    <nav id="mainNavigation" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#menu" id="menuNav" hidden>Menu</a>
+      <a href="#explore">Explore</a>
+      <a href="#trackOrder" id="trackNav" hidden>Track Order</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#cart" id="cartNav" hidden>Cart</a>
+      <a href="#accounts" id="accountNav">Login / Register</a>
+      <a href="#staffDashboard" id="staffNav" hidden>Staff</a>
+      <button class="nav-logout" id="navLogout" type="button" hidden>Logout</button>
+    </nav>
+  </header>
 
-  
-<!-- HEADER -->
-<header>
-  <div class="logo">PODS</div>
-
-  <nav id="mainNavigation">
-    <a href="#home">Home</a>
-    <a href="#menu">Menu</a>
-    <a href="#explore">Explore</a>
-    <a href="#trackOrder">Track Order</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#cart">Cart</a>
-  </nav>
-</header>
-
-
-  <!-- HOME -->
   <section class="hero" id="home">
     <div class="hero-content">
       <h1>WELCOME TO PODS</h1>
-
-      <p>
-        Delicious meals, quality service and
-        an unforgettable dining experience.
-      </p>
-
-      <button class="btn" type="button" onclick="exploreMenu()">
-        EXPLORE OUR MENU
-      </button>
+      <p>Delicious meals, quality service and an unforgettable dining experience.</p>
+      <button class="btn" type="button" onclick="goToMenu()">EXPLORE OUR MENU</button>
+      <p id="homeWelcome" class="small-note" aria-live="polite"></p>
     </div>
   </section>
 
-  <!-- ABOUT -->
+  <section id="explore">
+    <h2 class="section-title">EXPLORE PODS</h2>
+    <div class="about-content"><p>Take a look at the dining experience we are creating for you. Replace these sample photos with your own restaurant photos when available.</p></div>
+    <div class="gallery-grid" style="margin-top:25px">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restaurant dining interior" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Restaurant table setting" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80" alt="Restaurant dining area" loading="lazy">
+    </div>
+  </section>
+
+  <section id="menu" hidden>
+    <h2 class="section-title">OUR MENU</h2>
+    <p class="muted" style="text-align:center">Choose your favourite dishes and add them to your order.</p>
+    <div class="category-tabs" id="categoryTabs" aria-label="Menu categories"></div>
+    <div class="food-grid" id="food-grid"><p>Loading our menu...</p></div>
+
+    <div class="cart-box" id="cart">
+      <h3>Your Cart</h3>
+      <div id="cart-items"><p class="muted">Your cart is empty.</p></div>
+      <div class="cart-total" id="cart-total">Total: KSh 0</div>
+      <h3>Checkout Details</h3>
+      <p class="small-note">Enter where you would like your order delivered. Payment is not yet connected; orders are currently recorded as unpaid.</p>
+      <div class="form-grid">
+        <input type="text" id="checkoutName" placeholder="Customer full name" autocomplete="name" required>
+        <input type="tel" id="checkoutPhone" placeholder="Phone number" autocomplete="tel" required>
+      </div>
+      <textarea id="checkoutAddress" placeholder="Delivery address, estate, building or landmark" required></textarea>
+      <button class="order-btn" id="checkoutButton" type="button" onclick="checkout()">SUBMIT ORDER</button>
+      <p id="checkoutMessage" class="message" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="trackOrder" hidden>
+    <h2 class="section-title">TRACK YOUR ORDER</h2>
+    <p class="muted" style="text-align:center">Your latest orders and their current progress will appear here.</p>
+    <button class="btn" type="button" onclick="loadCustomerOrders()">REFRESH ORDERS</button>
+    <div id="customerOrders" style="margin-top:18px"><p class="muted">Loading your orders...</p></div>
+  </section>
+
   <section id="about">
     <h2 class="section-title">ABOUT PODS</h2>
-
     <div class="about-content">
-      <p>
-        Welcome to PODS Restaurant, where great food
-        meets excellent service.
-      </p>
-
-      <p>
-        We are committed to serving delicious meals
-        and providing a memorable dining experience.
-      </p>
-
+      <p>Welcome to PODS Restaurant, where great food meets excellent service.</p>
+      <p>We are committed to serving delicious meals and providing a memorable dining experience.</p>
       <p>Visit us in Kisii, Kenya.</p>
     </div>
   </section>
 
-  <!-- MENU: HIDDEN UNTIL LOGIN -->
-  <section id="menu" hidden>
-    <h2 class="section-title">OUR MENU</h2>
-
-    <p class="muted" style="text-align:center; margin-bottom:25px;">
-      Choose your favourite meals and add them to your order.
-    </p>
-
-    <div class="food-grid" id="food-grid">
-      <p>Loading our menu...</p>
-    </div>
-
-    <div class="cart-box" id="cart">
-      <h3>Your Order</h3>
-
-      <div id="cart-items">
-        <p class="muted">Your cart is empty.</p>
-      </div>
-
-      
-<div class="cart-total" id="cart-total">
-  Total: KSh 0
-</div>
-
-<h3>Delivery Details</h3>
-
-<input
-  type="text"
-  id="checkoutName"
-  placeholder="Customer full name"
-  autocomplete="name"
-  required
->
-
-<input
-  type="tel"
-  id="checkoutPhone"
-  placeholder="Phone number"
-  autocomplete="tel"
-  required
->
-
-<input
-  type="text"
-  id="checkoutAddress"
-  placeholder="Delivery address, estate or landmark"
-  required
->
-
-<button
-  class="order-btn"
-  type="button"
-  onclick="checkout()"
->
-  PLACE ORDER
-</button>
-
-<p id="checkoutMessage" class="message" aria-live="polite"></p>
-
-    </div>
-  </section>
-
-  <!-- CUSTOMER ACCOUNT -->
   <section id="accounts">
     <h2 class="section-title">CUSTOMER ACCOUNT</h2>
-
-    <div class="info-grid">
-
-      <!-- REGISTRATION -->
-      <div class="info-card">
-        <h3>Create Your Account</h3>
-
-        <p>Enter your details to register with PODS.</p>
-
+    <div class="two-col">
+      <div class="info-card" id="registerCard">
+        <h3>Create Your Account</h3><p>Register with your name, phone number and email address.</p>
         <form id="registerForm">
-
-          <input
-            type="text"
-            id="registerName"
-            placeholder="Full name"
-            autocomplete="name"
-            required
-          >
-
-          <input
-            type="tel"
-            id="registerPhone"
-            placeholder="Phone number e.g. 0712345678"
-            autocomplete="tel"
-            required
-          >
-
-          <input
-            type="email"
-            id="registerEmail"
-            placeholder="Gmail or email address"
-            autocomplete="email"
-            required
-          >
-
-          <input
-            type="password"
-            id="registerPassword"
-            placeholder="Create password (at least 8 characters)"
-            minlength="8"
-            autocomplete="new-password"
-            required
-          >
-
-          <button class="order-btn" type="submit">
-            REGISTER
-          </button>
-
+          <input type="text" id="registerName" placeholder="Full name" autocomplete="name" required maxlength="100">
+          <input type="tel" id="registerPhone" placeholder="Phone number e.g. 0712345678" autocomplete="tel" required>
+          <input type="email" id="registerEmail" placeholder="Email address" autocomplete="email" required>
+          <input type="password" id="registerPassword" placeholder="Create password (at least 8 characters)" minlength="8" autocomplete="new-password" required>
+          <button class="order-btn" id="registerButton" type="submit">REGISTER</button>
         </form>
       </div>
-
-      <!-- LOGIN -->
-      <div class="info-card">
-        <h3>Customer Login</h3>
-
-        <p>Log in using your email address or verified phone number.</p>
-
+      <div class="info-card" id="loginCard">
+        <h3>Customer Login</h3><p>Log in using the email address you registered with.</p>
         <form id="loginForm">
-
-          <input
-            type="text"
-            id="loginIdentifier"
-            placeholder="Gmail or verified phone number"
-            autocomplete="username"
-            required
-          >
-
-          <input
-            type="password"
-            id="loginPassword"
-            placeholder="Your password"
-            autocomplete="current-password"
-            required
-          >
-
-          <button class="order-btn" type="submit">
-            LOGIN
-          </button>
-
+          <input type="email" id="loginEmail" placeholder="Email address" autocomplete="username" required>
+          <input type="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" required>
+          <button class="order-btn" id="loginButton" type="submit">LOGIN</button>
         </form>
-
-        <button
-          class="order-btn"
-          id="verifyPhoneButton"
-          type="button"
-          hidden
-          style="margin-top:12px;"
-        >
-          VERIFY MY PHONE NUMBER
-        </button>
-
-        <div id="otpArea" hidden>
-          <p class="account-note">
-            Enter the verification code sent to your phone.
-          </p>
-
-          <input
-            type="text"
-            id="phoneOtp"
-            placeholder="Enter SMS verification code"
-            inputmode="numeric"
-          >
-
-          <button
-            class="order-btn"
-            id="confirmPhoneButton"
-            type="button"
-          >
-            CONFIRM PHONE NUMBER
-          </button>
-        </div>
-
-        <button
-          class="order-btn"
-          id="logoutButton"
-          type="button"
-          hidden
-          style="margin-top:12px;"
-        >
-          LOGOUT
-        </button>
-
+        <button class="order-btn" id="logoutButton" type="button" hidden style="margin-top:12px">LOGOUT</button>
         <p id="authMessage" class="message" aria-live="polite"></p>
-
-        <p id="loginStatus" class="account-note">
-          Please register or log in to view our menu.
-        </p>
+        <p id="loginStatus" class="small-note">Please register or log in to view the menu and place an order.</p>
       </div>
-
-      <!-- PAYMENTS -->
-      <div class="info-card">
-        <h3>Online Payments</h3>
-
-        <p>
-          Online payment integration is coming soon.
-          For now, orders are submitted through WhatsApp.
-        </p>
-      </div>
-
     </div>
   </section>
 
-  
-<!-- CONTACT -->
-<section id="contact">
-  <h2 class="section-title">CONTACT PODS</h2>
+  <section id="staffDashboard" hidden>
+    <h2 class="section-title">PODS STAFF DASHBOARD</h2>
+    <p class="muted">This private area is available only to accounts added to the PODS staff list.</p>
+    <button class="btn" type="button" onclick="loadStaffOrders()">REFRESH ORDERS</button>
+    <div id="staffOrders" style="margin-top:18px"><p class="muted">No orders loaded yet.</p></div>
+  </section>
 
-  <div class="info-grid">
-
-    <div class="info-card">
-      <h3>Our Location</h3>
-      <p>Kisii, Kenya</p>
-      <a href="https://www.google.com/maps/search/?api=1&query=Kisii%2C+Kenya"
-         target="_blank">
-        Find Us on Google Maps
-      </a>
+  <section id="contact">
+    <h2 class="section-title">CONTACT PODS</h2>
+    <div class="info-grid">
+      <div class="info-card"><h3>Our Location</h3><p>Kisii, Kenya</p><a href="https://www.google.com/maps/search/?api=1&query=Kisii%2C+Kenya" target="_blank" rel="noopener">Find Us on Google Maps</a></div>
+      <div class="info-card"><h3>Customer Service</h3><p>Phone: 0185933453</p><p>Email: mzeevegas@gmail.com</p><p>For enquiries, contact PODS using the details above.</p></div>
+      <div class="info-card"><h3>Opening Hours</h3><p>Monday – Sunday</p><p>7:00 AM – 12:00 PM</p></div>
     </div>
+  </section>
 
-    <div class="info-card">
-      <h3>Customer Service</h3>
-      <p>Phone: 0185933453</p>
-      <p>Email: mzeevegas@gmail.com</p>
-      <p>Contact us through WhatsApp for enquiries and orders.</p>
-      <a href="https://wa.me/254185933453"
-         target="_blank">
-        Chat with PODS on WhatsApp
-      </a>
-    </div>
+  <footer><p>&copy; <span id="year"></span> <span>PODS Restaurant</span>. All rights reserved.</p></footer>
 
-    <div class="info-card">
-      <h3>Opening Hours</h3>
-      <p>Monday – Sunday</p>
-      <p>7:00 AM – 12:00 PM</p>
-    </div>
-
-  </div>
-</section>
-
-
-  <!-- FOOTER -->
-  <footer>
-    <p>
-      &copy; <span id="year"></span>
-      <span>PODS Restaurant</span>. All rights reserved.
-    </p>
-  </footer>
-
-
-  <!-- CART AND WEBSITE JAVASCRIPT -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    // PODS SUPABASE SETTINGS. The publishable/anon key is intended for browser use.
+    const SUPABASE_URL = "https://ibzluxvhguywkueantov.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_cRpVMbPKhi1Ex7cKWUP3FA_15H5P0d2";
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const $ = id => document.getElementById(id);
     let cart = [];
     let isCustomerLoggedIn = false;
+    let isStaffMember = false;
+    let productsCache = [];
+    let activeCategory = "All";
+    const categories = ["All", "Fried Foods", "Main Meals", "Beverages", "Snacks & Sides"];
+    const orderStatuses = ["Pending", "Accepted", "Preparing", "Cooking", "Ready", "Out for delivery", "Delivered", "Cancelled"];
 
-    // CHANGE THIS TO YOUR RESTAURANT'S WHATSAPP NUMBER.
-    // Use country code and number without + or spaces.
-    const WHATSAPP_NUMBER = "2547XXXXXXXX";
+    function money(value) { return "KSh " + Number(value || 0).toLocaleString("en-KE"); }
+    function setMessage(id, message) { $(id).textContent = message; }
+    function scrollToSection(id) { const node = $(id); if (node) node.scrollIntoView({behavior:"smooth", block:"start"}); }
+    function goToMenu() {
+      if (isCustomerLoggedIn) scrollToSection("menu");
+      else { setMessage("authMessage", "Please log in or create an account to view the menu."); scrollToSection("accounts"); }
+    }
 
-    
-function addItem(productId, name, price) {
-  if (!isCustomerLoggedIn) {
-    alert("Please log in before placing an order.");
-    return;
-  }
-
-  const existingItem = cart.find(
-    item => item.product_id === productId
-  );
-
-  if (existingItem) {
-    existingItem.quantity += 1;
-  } else {
-    cart.push({
-      product_id: productId,
-      name: name,
-      price: price,
-      quantity: 1
-    });
-  }
-
-  updateCart();
-}
-
-
-    function removeItem(index) {
-      cart.splice(index, 1);
-      updateCart();
+    function updateCustomerView(loggedIn) {
+      isCustomerLoggedIn = loggedIn;
+      $("menu").hidden = !loggedIn;
+      $("trackOrder").hidden = !loggedIn;
+      $("menuNav").hidden = !loggedIn;
+      $("trackNav").hidden = !loggedIn;
+      $("cartNav").hidden = !loggedIn;
+      $("accountNav").hidden = loggedIn;
+      $("accounts").hidden = loggedIn;
+      $("logoutButton").hidden = !loggedIn;
+      $("navLogout").hidden = !loggedIn;
+      $("homeWelcome").textContent = loggedIn ? "You are signed in. Browse the menu and place your order." : "Please log in to access the menu and order online.";
+      if (!loggedIn) {
+        cart = [];
+        updateCart();
+        $("staffDashboard").hidden = true;
+        $("staffNav").hidden = true;
+        isStaffMember = false;
+      }
     }
 
     function updateCart() {
-      const cartItems = document.getElementById("cart-items");
-      const cartTotal = document.getElementById("cart-total");
-
-      cartItems.replaceChildren();
-
+      const holder = $("cart-items");
+      holder.replaceChildren();
       let total = 0;
-
       if (cart.length === 0) {
-        const empty = document.createElement("p");
-        empty.className = "muted";
-        empty.textContent = "Your cart is empty.";
-        cartItems.appendChild(empty);
+        const empty = document.createElement("p"); empty.className = "muted"; empty.textContent = "Your cart is empty."; holder.appendChild(empty);
       }
-
       cart.forEach((item, index) => {
-        const itemTotal = item.price * item.quantity;
-        total += itemTotal;
-
-        const row = document.createElement("div");
-        row.className = "cart-item";
-
-        const details = document.createElement("span");
-
-        details.textContent =
-          item.name + " x " + item.quantity +
-          " — KSh " +
-          itemTotal.toLocaleString("en-KE");
-
-        const remove = document.createElement("button");
-        remove.className = "remove-btn";
-        remove.type = "button";
-        remove.textContent = "Remove";
-
-        remove.addEventListener("click", () => {
-          removeItem(index);
-        });
-
-        row.append(details, remove);
-        cartItems.appendChild(row);
+        const row = document.createElement("div"); row.className = "cart-item";
+        const label = document.createElement("span"); label.textContent = `${item.name} × ${item.quantity} — ${money(item.price * item.quantity)}`;
+        const remove = document.createElement("button"); remove.className = "remove-btn"; remove.type = "button"; remove.textContent = "Remove";
+        remove.addEventListener("click", () => { cart.splice(index, 1); updateCart(); });
+        row.append(label, remove); holder.appendChild(row); total += Number(item.price) * item.quantity;
       });
-
-      cartTotal.textContent =
-        "Total: KSh " + total.toLocaleString("en-KE");
+      $("cart-total").textContent = "Total: " + money(total);
     }
 
-    
-async function checkout() {
-  if (!isCustomerLoggedIn) {
-    alert("Please log in before placing an order.");
-    return;
-  }
-
-  if (cart.length === 0) {
-    alert("Your cart is empty. Please add a dish first.");
-    return;
-  }
-
-  const customerName =
-    document.getElementById("checkoutName").value.trim();
-
-  const phone =
-    document.getElementById("checkoutPhone").value.trim();
-
-  const address =
-    document.getElementById("checkoutAddress").value.trim();
-
-  const message =
-    document.getElementById("checkoutMessage");
-
-  if (!customerName || !phone || !address) {
-    message.textContent =
-      "Please fill in your name, phone number and delivery address.";
-    return;
-  }
-
-  const button = document.querySelector(
-    '#cart button[onclick="checkout()"]'
-  );
-
-  button.disabled = true;
-  button.textContent = "SUBMITTING ORDER...";
-  message.textContent = "Please wait while we submit your order.";
-
-  try {
-    const { data, error } = await supabaseClient.rpc(
-      "place_order",
-      {
-        p_customer_name: customerName,
-        p_phone: phone,
-        p_delivery_address: address,
-        p_items: cart.map(item => ({
-          product_id: item.product_id,
-          quantity: item.quantity
-        }))
-      }
-    );
-
-    if (error) {
-      throw error;
+    function addItem(productId, name, price) {
+      if (!isCustomerLoggedIn) { alert("Please log in before adding items."); return; }
+      const found = cart.find(item => item.product_id === productId);
+      if (found) found.quantity += 1;
+      else cart.push({product_id:productId, name, price:Number(price), quantity:1});
+      updateCart();
+      setMessage("checkoutMessage", name + " added to your cart.");
     }
 
-    message.textContent =
-      "Your order has been submitted successfully! Order reference: " + data;
+    function renderCategoryTabs() {
+      const holder = $("categoryTabs"); holder.replaceChildren();
+      categories.forEach(category => {
+        const button = document.createElement("button"); button.type = "button"; button.textContent = category;
+        button.classList.toggle("active", activeCategory === category);
+        button.addEventListener("click", () => { activeCategory = category; renderCategoryTabs(); renderProducts(); });
+        holder.appendChild(button);
+      });
+    }
 
-    cart = [];
-    updateCart();
+    function renderProducts() {
+      const grid = $("food-grid"); grid.replaceChildren();
+      const filtered = activeCategory === "All" ? productsCache : productsCache.filter(p => (p.category || "Main Meals") === activeCategory);
+      if (!filtered.length) { const p = document.createElement("p"); p.className = "muted"; p.textContent = "No dishes are listed in this category yet."; grid.appendChild(p); return; }
+      filtered.forEach(product => {
+        const card = document.createElement("article"); card.className = "food-card";
+        const image = document.createElement("img"); image.src = product.image_url || "https://placehold.co/700x450?text=PODS+Food"; image.alt = product.name || "PODS meal"; image.loading = "lazy";
+        image.onerror = function(){ this.onerror=null; this.src="https://placehold.co/700x450?text=PODS+Food"; };
+        const info = document.createElement("div"); info.className = "food-info";
+        const name = document.createElement("h3"); name.textContent = product.name;
+        const description = document.createElement("p"); description.textContent = product.description || "Freshly prepared at PODS.";
+        const price = document.createElement("div"); price.className = "price"; price.textContent = money(product.price);
+        const button = document.createElement("button"); button.className = "order-btn"; button.type = "button"; button.textContent = "ADD TO CART";
+        button.addEventListener("click", () => addItem(product.id, product.name, product.price));
+        info.append(name, description, price, button); card.append(image, info); grid.appendChild(card);
+      });
+    }
 
-    document.getElementById("checkoutName").value = "";
-    document.getElementById("checkoutPhone").value = "";
-    document.getElementById("checkoutAddress").value = "";
+    async function loadPodsMenu() {
+      $("food-grid").textContent = "Loading our menu...";
+      const {data, error} = await supabaseClient.from("products").select("id,name,description,price,image_url,category").eq("available", true).order("created_at", {ascending:false});
+      if (error) { console.error(error); $("food-grid").textContent = "Unable to load the menu. Please refresh and try again."; return; }
+      productsCache = (data || []).map(p => ({...p, category:p.category || "Main Meals"}));
+      renderCategoryTabs(); renderProducts();
+    }
 
-  } catch (error) {
-    console.error("Order submission error:", error);
-
-    message.textContent =
-      "We could not submit your order: " + error.message;
-
-  } finally {
-    button.disabled = false;
-    button.textContent = "PLACE ORDER";
-  }
-}
-
-
-    function exploreMenu() {
-      if (isCustomerLoggedIn) {
-        document.getElementById("menu").scrollIntoView({
-          behavior: "smooth"
+    async function checkout() {
+      if (!isCustomerLoggedIn) { alert("Please log in before placing an order."); return; }
+      if (!cart.length) { setMessage("checkoutMessage", "Your cart is empty. Add a dish first."); return; }
+      const customerName = $("checkoutName").value.trim();
+      const phone = $("checkoutPhone").value.trim();
+      const address = $("checkoutAddress").value.trim();
+      if (!customerName || !phone || !address) { setMessage("checkoutMessage", "Please enter your name, phone number and delivery address."); return; }
+      const button = $("checkoutButton"); button.disabled = true; button.textContent = "SUBMITTING ORDER...";
+      setMessage("checkoutMessage", "Submitting your order. Please wait...");
+      try {
+        const {data, error} = await supabaseClient.rpc("place_order", {
+          p_customer_name:customerName, p_phone:phone, p_delivery_address:address,
+          p_items:cart.map(item => ({product_id:item.product_id, quantity:item.quantity}))
         });
-      } else {
-        alert("Please register or log in to view our menu.");
+        if (error) throw error;
+        cart = []; updateCart();
+        $("checkoutName").value = ""; $("checkoutPhone").value = ""; $("checkoutAddress").value = "";
+        setMessage("checkoutMessage", "Order submitted! Your reference is " + data + ". Payment is currently unpaid; PODS will update the order status.");
+        await loadCustomerOrders(); scrollToSection("trackOrder");
+      } catch (error) {
+        console.error("Order submission error:", error);
+        setMessage("checkoutMessage", "We could not submit your order: " + (error.message || "Please try again."));
+      } finally { button.disabled = false; button.textContent = "SUBMIT ORDER"; }
+    }
 
-        document.getElementById("accounts").scrollIntoView({
-          behavior: "smooth"
+    function statusIndex(status) { return orderStatuses.indexOf(status); }
+    function renderStatusTrack(status) {
+      const steps = ["Pending", "Accepted", "Preparing", "Cooking", "Ready", "Out for delivery", "Delivered"];
+      const current = steps.indexOf(status);
+      const wrap = document.createElement("div"); wrap.className = "status-track";
+      steps.forEach((step, index) => {
+        const node = document.createElement("div"); node.className = "status-step";
+        if (index < current || status === "Delivered") node.classList.add("done");
+        if (index === current) node.classList.add("current");
+        node.textContent = step; wrap.appendChild(node);
+      });
+      return wrap;
+    }
+
+    async function loadCustomerOrders() {
+      if (!isCustomerLoggedIn) return;
+      const holder = $("customerOrders"); holder.textContent = "Loading your orders...";
+      const {data:authData, error:authError} = await supabaseClient.auth.getUser();
+      if (authError || !authData.user) { holder.textContent = "Please log in again to view your orders."; return; }
+      const {data, error} = await supabaseClient.from("orders").select("id,created_at,order_status,payment_status,total,delivery_address,order_items(quantity,unit_price,products(name))").eq("customer_id", authData.user.id).order("created_at", {ascending:false}).limit(25);
+      if (error) { console.error(error); holder.textContent = "We could not load your orders. Please try again."; return; }
+      holder.replaceChildren();
+      if (!data || !data.length) { holder.textContent = "You have not placed an order yet."; return; }
+      data.forEach(order => {
+        const card = document.createElement("article"); card.className = "order-card";
+        const heading = document.createElement("h3"); heading.textContent = "Order " + order.id;
+        const meta = document.createElement("div"); meta.className = "order-meta";
+        const date = document.createElement("span"); date.textContent = new Date(order.created_at).toLocaleString("en-KE");
+        const status = document.createElement("span"); status.className = "pill"; status.textContent = order.order_status || "Pending";
+        const payment = document.createElement("span"); payment.textContent = "Payment: " + (order.payment_status || "Unpaid");
+        meta.append(date, status, payment);
+        const total = document.createElement("p"); total.className = "price"; total.textContent = "Total: " + money(order.total);
+        const address = document.createElement("p"); address.className = "muted"; address.textContent = "Delivery address: " + (order.delivery_address || "Not provided");
+        const items = document.createElement("p"); items.className = "muted";
+        items.textContent = "Items: " + (order.order_items || []).map(i => `${i.products?.name || "Item"} × ${i.quantity}`).join(", ");
+        card.append(heading, meta, total, address, items, renderStatusTrack(order.order_status || "Pending"));
+        if (order.order_status === "Cancelled") { const c=document.createElement("p"); c.className="message"; c.textContent="This order was cancelled. Contact PODS if you need help."; card.appendChild(c); }
+        holder.appendChild(card);
+      });
+    }
+
+    async function checkStaffAccess() {
+      const {data, error} = await supabaseClient.from("staff_members").select("user_id").limit(1);
+      // RLS permits a staff member to see only their own staff record.
+      isStaffMember = !error && !!(data && data.length);
+      $("staffNav").hidden = !isStaffMember;
+      $("staffDashboard").hidden = !isStaffMember;
+      if (isStaffMember) await loadStaffOrders();
+    }
+
+    async function loadStaffOrders() {
+      if (!isStaffMember) { $("staffOrders").textContent = "Staff access is not enabled for this account."; return; }
+      const holder = $("staffOrders"); holder.textContent = "Loading incoming orders...";
+      const {data, error} = await supabaseClient.from("orders").select("id,created_at,customer_name,phone,delivery_address,order_status,payment_status,total,order_items(quantity,unit_price,products(name))").order("created_at", {ascending:false}).limit(100);
+      if (error) { console.error(error); holder.textContent = "Unable to load staff orders. Check the staff database policies."; return; }
+      holder.replaceChildren();
+      if (!data || !data.length) { holder.textContent = "No orders have been submitted yet."; return; }
+      data.forEach(order => {
+        const card = document.createElement("article"); card.className = "order-card";
+        const title = document.createElement("h3"); title.textContent = "Order " + order.id;
+        const meta = document.createElement("div"); meta.className = "order-meta";
+        const date = document.createElement("span"); date.textContent = new Date(order.created_at).toLocaleString("en-KE");
+        const payment = document.createElement("span"); payment.textContent = "Payment: " + (order.payment_status || "Unpaid");
+        meta.append(date, payment);
+        const customer = document.createElement("p"); customer.textContent = "Customer: " + (order.customer_name || "Not provided") + " | Phone: " + (order.phone || "Not provided");
+        const address = document.createElement("p"); address.textContent = "Delivery address: " + (order.delivery_address || "Not provided");
+        const items = document.createElement("p"); items.textContent = "Items: " + (order.order_items || []).map(i => `${i.products?.name || "Item"} × ${i.quantity}`).join(", ");
+        const total = document.createElement("p"); total.className = "price"; total.textContent = "Total: " + money(order.total);
+        const actions = document.createElement("div"); actions.className = "staff-order-actions";
+        const select = document.createElement("select");
+        orderStatuses.forEach(s => { const option=document.createElement("option"); option.value=s; option.textContent=s; option.selected=s===order.order_status; select.appendChild(option); });
+        const save = document.createElement("button"); save.className = "btn"; save.type = "button"; save.textContent = "UPDATE STATUS";
+        save.addEventListener("click", async () => {
+          save.disabled = true; save.textContent = "SAVING...";
+          const {error:updateError} = await supabaseClient.rpc("update_order_status", {p_order_id:order.id, p_status:select.value});
+          if (updateError) { alert("Status update failed: " + updateError.message); }
+          else { alert("Order status updated."); await loadStaffOrders(); }
+          save.disabled = false; save.textContent = "UPDATE STATUS";
         });
-      }
+        actions.append(select, save);
+        card.append(title, meta, customer, address, items, total, actions); holder.appendChild(card);
+      });
     }
 
-    updateCart();
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
-
-
-  <!-- SUPABASE LIBRARY -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-
-  <!-- SUPABASE, REGISTRATION, LOGIN AND MENU -->
-  <script>
-    const SUPABASE_URL =
-      "https://ibzluxvhguywkueantov.supabase.co";
-
-    const SUPABASE_KEY =
-      "sb_publishable_cRpVMbPKhi1Ex7cKWUP3FA_15H5P0d2";
-
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_KEY
-    );
-
-    const authMessage =
-      document.getElementById("authMessage");
-
-    const loginStatus =
-      document.getElementById("loginStatus");
-
-    const menuSection =
-      document.getElementById("menu");
-
-    const logoutButton =
-      document.getElementById("logoutButton");
-
-    const verifyPhoneButton =
-      document.getElementById("verifyPhoneButton");
-
-    const otpArea =
-      document.getElementById("otpArea");
-
-
-    // FORMAT KENYAN PHONE NUMBERS
-    function normalizePhone(value) {
-      let phone = value.replace(/[\s()-]/g, "");
-
-      if (phone.startsWith("0")) {
-        phone = "+254" + phone.substring(1);
-      } else if (phone.startsWith("254")) {
-        phone = "+" + phone;
-      }
-
-      return phone;
-    }
-
-
-    // SHOW MENU ONLY WHEN LOGGED IN
-    function updateCustomerView(isLoggedIn, shouldScroll = false) {
-      isCustomerLoggedIn = isLoggedIn;
-
-      menuSection.hidden = !isLoggedIn;
-      logoutButton.hidden = !isLoggedIn;
-      verifyPhoneButton.hidden = !isLoggedIn;
-
-      loginStatus.textContent = isLoggedIn
-        ? "Welcome to PODS! You can now view our dishes and order."
-        : "Please register or log in to view our menu.";
-
-      if (!isLoggedIn) {
-        cart = [];
-        updateCart();
-        otpArea.hidden = true;
-      }
-
-      if (isLoggedIn && shouldScroll) {
-        setTimeout(() => {
-          menuSection.scrollIntoView({
-            behavior: "smooth"
-          });
-        }, 400);
-      }
-    }
-
-
-    // REGISTER A CUSTOMER
-    document.getElementById("registerForm")
-      .addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const name =
-          document.getElementById("registerName").value.trim();
-
-        const rawPhone =
-          document.getElementById("registerPhone").value.trim();
-
-        const phone = normalizePhone(rawPhone);
-
-        const email =
-          document.getElementById("registerEmail").value.trim();
-
-        const password =
-          document.getElementById("registerPassword").value;
-
-        if (!/^\+254[17]\d{8}$/.test(phone)) {
-          authMessage.textContent =
-            "Enter a valid Kenyan phone number, such as 0712345678 or 0112345678 or +254712345678.";
-          return;
-        }
-
-        authMessage.textContent = "Creating your PODS account...";
-
-        const { data, error } =
-          await supabaseClient.auth.signUp({
-            email: email,
-            password: password,
-
-            options: {
-  emailRedirectTo: "https://mzeevegas-stack.github.io/Pods-/",
-  data: {
-    full_name: name,
-    phone: phone
-  }
-    }
-          });
-
-        if (error) {
-          authMessage.textContent = error.message;
-          return;
-        }
-
+    // Registration uses email confirmation and sends the customer back to the live GitHub Pages site.
+    $("registerForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const name = $("registerName").value.trim();
+      const phone = $("registerPhone").value.trim();
+      const email = $("registerEmail").value.trim();
+      const password = $("registerPassword").value;
+      if (!name || !phone || !email || password.length < 8) { setMessage("authMessage", "Please complete all fields. Password must be at least 8 characters."); return; }
+      const button = $("registerButton"); button.disabled = true; button.textContent = "CREATING ACCOUNT...";
+      setMessage("authMessage", "Creating your account...");
+      try {
+        const {data, error} = await supabaseClient.auth.signUp({email, password, options:{emailRedirectTo:"https://mzeevegas-stack.github.io/Pods-/", data:{full_name:name, phone}}});
+        if (error) throw error;
         this.reset();
-
         if (data.session) {
-          authMessage.textContent =
-            "Account created! Now verify your phone number.";
-
-          await sendPhoneVerification();
+          setMessage("authMessage", "Your account is ready. You are now logged in.");
         } else {
-          authMessage.textContent =
-            "Account created! Check your email to confirm it. Then log in and verify your phone number.";
+          setMessage("authMessage", "Account created. Check your email and open the confirmation link, then return here and log in.");
         }
-      });
-
-
-    // LOGIN USING EMAIL OR VERIFIED PHONE
-    document.getElementById("loginForm")
-      .addEventListener("submit", async function(event) {
-        event.preventDefault();
-
-        const identifier =
-          document.getElementById("loginIdentifier").value.trim();
-
-        const password =
-          document.getElementById("loginPassword").value;
-
-        authMessage.textContent = "Checking your login details...";
-
-        let credentials;
-
-        if (identifier.includes("@")) {
-          credentials = {
-            email: identifier,
-            password: password
-          };
-        } else {
-          const phone = normalizePhone(identifier);
-
-          if (!/^\+254[17]\d{8}$/.test(phone)) {
-            authMessage.textContent =
-              "Enter a valid email address or Kenyan phone number.";
-            return;
-          }
-
-          credentials = {
-            phone: phone,
-            password: password
-          };
-        }
-
-        const { error } =
-          await supabaseClient.auth.signInWithPassword(credentials);
-
-        if (error) {
-          authMessage.textContent = error.message;
-          return;
-        }
-
-        authMessage.textContent =
-          "Login successful! Welcome to PODS.";
-
-        this.reset();
-
-        document.getElementById("menu").scrollIntoView({
-          behavior: "smooth"
-        });
-      });
-
-
-    // SEND PHONE VERIFICATION CODE
-    async function sendPhoneVerification() {
-      authMessage.textContent =
-        "Preparing phone verification...";
-
-      const { data, error: userError } =
-        await supabaseClient.auth.getUser();
-
-      if (userError || !data.user) {
-        authMessage.textContent =
-          "Please log in before verifying your phone.";
-        return;
-      }
-
-      const user = data.user;
-
-      const savedPhone =
-        user.user_metadata?.phone;
-
-      if (!savedPhone) {
-        authMessage.textContent =
-          "No phone number was saved to this account.";
-        return;
-      }
-
-      const phone = normalizePhone(savedPhone);
-
-      if (
-        user.phone === phone &&
-        user.phone_confirmed_at
-      ) {
-        authMessage.textContent =
-          "Your phone number is already verified.";
-        otpArea.hidden = true;
-        return;
-      }
-
-      const { error } =
-        await supabaseClient.auth.updateUser({
-          phone: phone
-        });
-
-      if (error) {
-        authMessage.textContent =
-          "Phone verification could not start: " + error.message;
-        return;
-      }
-
-      authMessage.textContent =
-        "A verification code has been sent to " + phone + ".";
-
-      otpArea.hidden = false;
-    }
-
-    verifyPhoneButton.addEventListener(
-      "click",
-      sendPhoneVerification
-    );
-
-
-    // CONFIRM PHONE VERIFICATION CODE
-    document.getElementById("confirmPhoneButton")
-      .addEventListener("click", async function() {
-        const token =
-          document.getElementById("phoneOtp").value.trim();
-
-        if (!token) {
-          authMessage.textContent =
-            "Please enter the verification code.";
-          return;
-        }
-
-        const { data, error: userError } =
-          await supabaseClient.auth.getUser();
-
-        if (userError || !data.user) {
-          authMessage.textContent =
-            "Please log in again before verifying your phone.";
-          return;
-        }
-
-        const phone = normalizePhone(
-          data.user.user_metadata.phone
-        );
-
-        const { error } =
-          await supabaseClient.auth.verifyOtp({
-            phone: phone,
-            token: token,
-            type: "phone_change"
-          });
-
-        if (error) {
-          authMessage.textContent = error.message;
-          return;
-        }
-
-        authMessage.textContent =
-          "Your phone number has been verified. You can now log in using your phone number or email.";
-
-        otpArea.hidden = true;
-        document.getElementById("phoneOtp").value = "";
-      });
-
-
-    // LOG OUT
-    logoutButton.addEventListener("click", async function() {
-      authMessage.textContent = "Logging out...";
-
-      const { error } =
-        await supabaseClient.auth.signOut();
-
-      if (error) {
-        authMessage.textContent = error.message;
-        return;
-      }
-
-      authMessage.textContent =
-        "You have logged out successfully.";
+      } catch(error) { setMessage("authMessage", error.message || "Registration failed."); }
+      finally { button.disabled = false; button.textContent = "REGISTER"; }
     });
 
+    $("loginForm").addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const email = $("loginEmail").value.trim(); const password = $("loginPassword").value;
+      const button = $("loginButton"); button.disabled = true; button.textContent = "LOGGING IN...";
+      setMessage("authMessage", "Checking your login details...");
+      try {
+        const {error} = await supabaseClient.auth.signInWithPassword({email, password});
+        if (error) throw error;
+        this.reset(); setMessage("authMessage", "Login successful. Welcome to PODS!");
+      } catch(error) { setMessage("authMessage", error.message || "Login failed."); }
+      finally { button.disabled = false; button.textContent = "LOGIN"; }
+    });
 
-    // LOAD AVAILABLE DISHES
-    async function loadpodsMenu() {
-      const foodGrid =
-        document.getElementById("food-grid");
-
-      foodGrid.textContent = "Loading our menu...";
-
-      const { data, error } = await supabaseClient
-        .from("products")
-        .select("id, name, description, price, image_url")
-        .eq("available", true)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        foodGrid.textContent =
-          "Unable to load our menu. Please try again later.";
-
-        console.error("Menu loading error:", error);
-        return;
-      }
-
-      foodGrid.replaceChildren();
-
-      if (!data || data.length === 0) {
-        foodGrid.textContent =
-          "No dishes are currently available.";
-        return;
-      }
-
-      data.forEach(product => {
-        const card = document.createElement("div");
-        card.className = "food-card";
-
-        const image = document.createElement("img");
-
-        image.src =
-          product.image_url ||
-          "https://placehold.co/700x450?text=PODS+Food";
-
-        image.alt = product.name || "PODS meal";
-        image.loading = "lazy";
-
-        image.onerror = function() {
-          this.onerror = null;
-          this.src =
-            "https://placehold.co/700x450?text=PODS+Food";
-        };
-
-        const info = document.createElement("div");
-        info.className = "food-info";
-
-        const name = document.createElement("h3");
-        name.textContent = product.name;
-
-        const description = document.createElement("p");
-        description.textContent =
-          product.description || "";
-
-        const price = document.createElement("div");
-        price.className = "price";
-
-        price.textContent =
-          "KSh " +
-          Number(product.price).toLocaleString("en-KE");
-
-        const button = document.createElement("button");
-        button.className = "order-btn";
-        button.type = "button";
-        button.textContent = "ADD TO ORDER";
-
-        button.addEventListener("click", function() {
-          addItem(product.id, product.name, Number(product.price));
-        });
-
-        info.append(
-          name,
-          description,
-          price,
-          button
-        );
-
-        card.append(image, info);
-        foodGrid.appendChild(card);
-      });
+    async function logOutCustomer() {
+      const {error} = await supabaseClient.auth.signOut();
+      if (error) setMessage("authMessage", error.message);
+      else { setMessage("authMessage", "You have logged out."); scrollToSection("accounts"); }
     }
+    $("logoutButton").addEventListener("click", logOutCustomer);
+    $("navLogout").addEventListener("click", logOutCustomer);
 
-
-    // WATCH FOR LOGIN AND LOGOUT
-    supabaseClient.auth.onAuthStateChange(
-      (event, session) => {
-        const loggedIn = !!session;
-
-        updateCustomerView(
-          loggedIn,
-          event === "SIGNED_IN"
-        );
-
-        if (loggedIn && event !== "TOKEN_REFRESHED") {
-          setTimeout(() => {
-            loadpodsMenu();
-          }, 0);
-        }
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+      updateCustomerView(!!session);
+      if (session) {
+        // Defer queries until the auth event callback has completed.
+        setTimeout(async () => {
+          await loadPodsMenu();
+          await loadCustomerOrders();
+          await checkStaffAccess();
+        }, 0);
       }
-    );
+    });
 
-
-    // CHECK IF CUSTOMER IS ALREADY LOGGED IN
-    async function checkCustomerSession() {
-      const { data, error } =
-        await supabaseClient.auth.getSession();
-
-      if (error) {
-        authMessage.textContent = error.message;
-        updateCustomerView(false);
-        return;
-      }
-
+    async function initializePods() {
+      $("year").textContent = new Date().getFullYear();
+      updateCart();
+      const {data, error} = await supabaseClient.auth.getSession();
+      if (error) { setMessage("authMessage", error.message); updateCustomerView(false); return; }
       const loggedIn = !!data.session;
-
       updateCustomerView(loggedIn);
-
       if (loggedIn) {
-        loadKobeMenu();
+        await loadPodsMenu();
+        await loadCustomerOrders();
+        await checkStaffAccess();
       }
     }
-
-    checkCustomerSession();
-
+    initializePods();
   </script>
-
 </body>
 </html>
-
