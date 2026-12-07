@@ -881,7 +881,7 @@ async function checkout() {
 
         if (!/^\+254[17]\d{8}$/.test(phone)) {
           authMessage.textContent =
-            "Enter a valid Kenyan phone number, such as 0712345678 or +254712345678.";
+            "Enter a valid Kenyan phone number, such as 0712345678 or 0112345678 or +254712345678.";
           return;
         }
 
@@ -1097,7 +1097,7 @@ async function checkout() {
 
 
     // LOAD AVAILABLE DISHES
-    async function loadKobeMenu() {
+    async function loadpodsMenu() {
       const foodGrid =
         document.getElementById("food-grid");
 
@@ -1195,7 +1195,7 @@ async function checkout() {
 
         if (loggedIn && event !== "TOKEN_REFRESHED") {
           setTimeout(() => {
-            loadKobeMenu();
+            loadpodsMenu();
           }, 0);
         }
       }
